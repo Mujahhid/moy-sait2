@@ -344,7 +344,7 @@ const ICONS = {
 };
 Object.assign(FILES, ICONS);
 // данные тестов: вопросы, баллы, тексты лежат в отдельных файлах, их можно править без программиста
-for (const n of ['t1', 't2', 't3', 'common', 'mock']) FILES['/tests/' + n + '.json'] = ['tests/' + n + '.json', 'application/json; charset=utf-8'];
+for (const n of ['t1', 't2', 't3', 'common', 'mock', 'topics', 'exams']) FILES['/tests/' + n + '.json'] = ['tests/' + n + '.json', 'application/json; charset=utf-8'];
 const ICON_FILES = new Set(Object.values(ICONS).map((x) => x[0]));
 const cache = {};
 function serveFile(res, name, type, head) {

@@ -26,17 +26,17 @@ img{max-width:100%}
 <style>
 /* Layout: лабораторная тетрадь в клетку — путь посетителя идёт сверху вниз как воронка: польза → диагностика → прогрев → продажа */
 :root{
-  --bg:#fbfaf7; --grid:rgba(60,45,30,.06); --surface:#ffffff; --ink:#2b2119; --muted:#6f6257;
+  --bg:#fbfaf7; --grid:rgba(60,45,30,.054); --surface:#ffffff; --ink:#2b2119; --muted:#6f6257;
   --line:#e7e0d6; --orange:#f07f1e; --orange-ink:#b4560a; --orange-soft:#fde9d6;
   --leaf:#2f8a57; --leaf-soft:#dff1e6; --brown:#7a5236;
   --display:"Unbounded",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#181411; --grid:rgba(255,230,200,.045); --surface:#221c17; --ink:#f3ebe2; --muted:#b3a597;
+  --bg:#181411; --grid:rgba(255,230,200,.0405); --surface:#221c17; --ink:#f3ebe2; --muted:#b3a597;
   --line:#3a3029; --orange:#ff9a3d; --orange-ink:#ffb36b; --orange-soft:#3b2716;
   --leaf:#5cc489; --leaf-soft:#1c3326; --brown:#d3a27c; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#181411; --grid:rgba(255,230,200,.045); --surface:#221c17; --ink:#f3ebe2; --muted:#b3a597;
+  --bg:#181411; --grid:rgba(255,230,200,.0405); --surface:#221c17; --ink:#f3ebe2; --muted:#b3a597;
   --line:#3a3029; --orange:#ff9a3d; --orange-ink:#ffb36b; --orange-soft:#3b2716;
   --leaf:#5cc489; --leaf-soft:#1c3326; --brown:#d3a27c; color-scheme:dark}
 *{box-sizing:border-box}
@@ -64,10 +64,10 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:col
 .nav{display:flex;align-items:center;gap:1rem;padding-block:.7rem}
 .logo{display:flex;align-items:center;gap:.6rem;font:700 1rem var(--display);text-decoration:none}
 .logo svg{width:40px;height:40px;flex:none}
-.nav ul{display:flex;gap:1.3rem;list-style:none;margin:0 0 0 auto;padding:0;font-weight:600;font-size:.92rem}
+.nav ul{display:flex;gap:1.15rem;list-style:none;margin:0 0 0 auto;padding:0;font-weight:600;font-size:.92rem}
 .nav ul a{text-decoration:none;color:var(--muted)}.nav ul a:hover{color:var(--ink)}
 .nav .btn{padding:.55em 1.1em;font-size:.9rem}
-@media (max-width:820px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+@media (max-width:980px){.nav ul{display:none}.nav .btn{margin-left:auto}}
 
 /* hero */
 .hero{display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem;align-items:center;padding-block:4rem 3rem}
@@ -411,14 +411,47 @@ table.pun td small{display:block;font-size:.7rem;color:var(--muted);line-height:
 .pp-sum p{margin:.2rem 0}
 .ph{display:inline-block;font-size:.82rem;font-weight:600;padding:.1em .6em;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink);margin:.1rem}
 
+/* непрерывная анимация и задания руками */
+.fl-range,.osm-r input{width:100%;accent-color:var(--orange);padding:0;cursor:pointer}
+.osm-r{display:grid;gap:.3rem;font-weight:600;font-size:.92rem}
+.divs .dc-o{fill:none;stroke:var(--ink);stroke-width:3.6}
+.divs .dc-i{fill:color-mix(in srgb,var(--orange) 5%,var(--surface))}
+.divs .eq{stroke:var(--orange);stroke-width:1.6;stroke-dasharray:6 6}
+.scn-wrap svg.divs{max-width:560px}
+.scn .nucm{stroke:var(--muted);stroke-width:3;stroke-dasharray:8 6;fill:none}
+.scn .pol2{fill:color-mix(in srgb,var(--leaf) 30%,transparent);stroke:var(--leaf);stroke-width:2}
+.scn .drag,.scn text{-webkit-user-select:none;user-select:none}
+.drag:focus-visible{outline:2px dashed var(--orange)}
+.btn[aria-pressed="true"]{background:var(--orange-soft);border-color:var(--orange)}
+.rna-row{display:flex;flex-wrap:wrap;gap:3px;row-gap:.5rem}
+.rna-row button{font:700 .85rem var(--body);border:0;padding:.75rem .8rem;border-radius:8px;color:#1d120a;cursor:pointer}
+.rna-s.ex{background:#f3a35c}.rna-s.in{background:#b9c3d3}
+.rna-row .rna-end{background:var(--bg);border:1.5px dashed #3d7fd6;color:var(--ink)}
+.gene-wrap{overflow-x:auto;padding-bottom:.3rem}
+table.gene{border-collapse:separate;border-spacing:4px 6px}
+.gene th{font:600 .8rem/1.2 var(--body);text-align:left;color:var(--ink);min-width:8.2rem;position:sticky;left:0;background:var(--surface);z-index:1}
+.gene .ge{font:600 .8rem var(--mono);color:var(--muted)}
+.gene .gt{white-space:nowrap;border-radius:10px;padding:2px;text-align:center;font:700 .88rem var(--mono)}
+.gene .gt.on{background:color-mix(in srgb,var(--orange) 35%,transparent)}
+.gene .gc{display:inline-block;width:30px;height:34px;line-height:30px;padding:0;text-align:center;font:700 1rem var(--mono);line-height:30px;color:var(--ink);border:1.5px solid #3d7fd6;border-radius:8px;background:color-mix(in srgb,#3d7fd6 14%,var(--surface));margin:0 1px;vertical-align:top}
+.gene button.gc{cursor:pointer}
+.gene .tm .gc{background:color-mix(in srgb,#3d7fd6 28%,var(--surface))}
+.gene .mr .gc{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 18%,var(--surface))}
+.gene .gc.sel{outline:3px solid var(--ink);outline-offset:1px}
+.gene .gc.ok{background:var(--leaf-soft);border-color:var(--leaf)}.gene .gc.no{background:color-mix(in srgb,#d0573f 22%,var(--surface));border-color:#d0573f}
+.gene .ac .st{color:#d0573f}
+.gk .btn{padding:.45em .95em;font:700 1rem var(--mono)}
+.gk .btn[data-l=""]{font:600 .9rem var(--body)}
+.pepline{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.pa{font:700 .9rem var(--body);color:#2b2119;background:hsl(var(--h) 70% 80%);border:1.5px solid #2b2119;border-radius:999px;padding:.35em .75em}
+@media (max-width:560px){.gene th{min-width:5.4rem;font-size:.72rem}.gene .gc{width:27px}}
+
 /* сцены: репликация, мембрана, ген, симбиогенез */
 .scn-wrap svg{width:100%;height:auto;display:block;max-width:760px;margin-inline:auto}
 .scn #sc{transform-origin:center}
 .scn #sc.fade{animation:pop .5s ease-out}
 .scn .sl{font:600 12.5px var(--body);fill:var(--ink)}
 .scn .rung{stroke:var(--muted);stroke-width:1.5;opacity:.45}
-.scn .draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:drawon 1.6s ease forwards}
-@keyframes drawon{to{stroke-dashoffset:0}}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem}
 .mem .head{fill:#e7b07a;stroke:#b4783f;stroke-width:1}
 .mem .tail{stroke:#c9a07a;stroke-width:1.5}
@@ -432,9 +465,6 @@ table.pun td small{display:block;font-size:.7rem;color:var(--muted);line-height:
 .mem .memb{fill:none;stroke:#c9935f;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
 .mem .big{fill:#e06a5a;stroke:#a83a2c;stroke-width:2}
 .mem .ves{fill:none;stroke:#c9935f;stroke-width:8}
-.mem .fr{opacity:0;animation:fr 4.5s infinite}
-.mem .f2{animation-delay:1.5s}.mem .f3{animation-delay:3s}
-@keyframes fr{0%,30%{opacity:1}33.3%,100%{opacity:0}}
 .scn .g-pr{fill:#8a8f98}.scn .g-ex{fill:#e0731b}.scn .g-in{fill:#b9c3d3}
 .scn .cap{fill:#3d7fd6}.scn .polya{font:700 13px var(--mono);fill:#3d7fd6}
 .scn .arr{stroke:var(--muted);stroke-width:2}
@@ -451,7 +481,7 @@ table.pun td small{display:block;font-size:.7rem;color:var(--muted);line-height:
 .scn .crista{fill:none;stroke:#e0731b;stroke-width:1.6}
 .scn .chl{fill:color-mix(in srgb,#2f8a57 30%,var(--surface));stroke:#2f8a57;stroke-width:2.5}
 .scn .thy{fill:#2f8a57}
-@media (prefers-reduced-motion:reduce){.scn .draw{animation:none;stroke-dashoffset:0}.mem .mv,.mem .fr{animation:none;opacity:1}.mem .f2,.mem .f3{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mem .mv{animation:none;opacity:1}}
 .js-err{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:200;background:#fff4e8;color:#2b2119;border:2px solid #d0573f;border-radius:14px;padding:.7rem .9rem;font:500 .85rem/1.4 var(--body);box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .js-err code{display:block;margin-top:.3rem;font:500 .75rem var(--mono);word-break:break-word;color:#a83a2c}
 .sr-radio{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
@@ -480,7 +510,7 @@ html.js .page.on{display:block}
 .brand-s:empty{display:none}
 .nav ul a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:6px}
 .burger{display:none;background:none;border:1.5px solid var(--line);border-radius:12px;width:42px;height:42px;font-size:1.25rem;color:var(--ink);cursor:pointer;place-items:center}
-@media (max-width:820px){
+@media (max-width:980px){
   .burger{display:grid}
   .nav .btn{margin-left:auto}
   .nav ul{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;background:var(--bg);border-bottom:1px solid var(--line);padding:.4rem max(16px,env(safe-area-inset-left,0px)) .8rem}
@@ -583,6 +613,23 @@ input,textarea{cursor:text}
 @keyframes nom{0%{opacity:0;transform:translate(-50%,6px) scale(.6)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-14px)}}
 @media (prefers-reduced-motion:reduce){#pet.walk .la,#pet.walk .lb,#pet.walk .sprite svg{animation:none}}
 
+/* ---------- похвала, прогрев, поделиться ---------- */
+.tm-share{margin-left:auto;background:var(--orange-soft);border-color:var(--orange)}
+.who.three{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.choice .best{color:var(--leaf)}
+.pface{flex:none;width:84px;height:84px;border-radius:50%;background:var(--orange-soft);border:3px solid var(--orange);overflow:hidden;display:block}
+.pface img{width:100%;height:100%;object-fit:cover;display:block}
+.praise{display:flex;gap:1rem;align-items:center}
+.psay{position:relative;background:var(--orange-soft);border-radius:18px;padding:.8rem 1.1rem;display:grid;gap:.2rem;min-width:0}
+.psay::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right:10px solid var(--orange-soft)}
+.psay b{font:800 1.3rem/1.2 var(--display)}
+.psay p{margin:0}
+.psay .muted{font-size:.85rem}
+.warm{display:flex;gap:1rem;align-items:flex-start;border:1.5px solid var(--line);border-radius:18px;background:var(--bg);padding:1.1rem 1.2rem}
+.warm>div{display:grid;gap:.6rem;min-width:0}
+.warm ul{margin:0;padding-left:1.1rem;display:grid;gap:.3rem}
+@media (max-width:560px){.pface{width:60px;height:60px}.praise,.warm{gap:.8rem}.tm-head{gap:.5rem}.tm-title{font-size:.85rem;min-width:0}}
+
 /* ---------- шкала и результаты тестов из файлов данных ---------- */
 .docres{max-width:680px}
 .scale{display:grid;gap:.5rem;margin:.4rem 0}
@@ -675,9 +722,10 @@ document.documentElement.className+=' js';
     <a class="logo" href="#home"><svg><use href="#capy"/></svg><span class="lt">bio_capybara<small class="brand-s" id="ege-cd"></small></span></a>
     <ul>
       <li><a href="#tests">Тесты</a></li>
+      <li><a href="#trainers">Тренажёры</a></li>
       <li><a href="#lessons">Уроки</a></li>
       <li><a href="#about">О школе</a></li>
-      <li><a href="#courses">Курсы и цены</a></li>
+      <li><a href="#courses">Курсы и стоимость</a></li>
     </ul>
     <a class="btn ghost" href="#diagnostics">Диагностика</a>
     <button class="burger" type="button" aria-label="Меню" aria-expanded="false">☰</button>
@@ -697,7 +745,7 @@ document.documentElement.className+=' js';
       <button class="btn orange" type="button" data-aud="parent" aria-pressed="false">Я родитель</button>
       <button class="btn dark" type="button" data-aud="student" aria-pressed="false">Я ученик</button>
     </div>
-    <p class="hero-link">Уже знаете, что хотите? <a href="#courses">Смотреть курсы и цены →</a></p>
+    <p class="hero-link">Уже знаете, что хотите? <a href="#courses">Смотреть курсы и стоимость →</a></p>
     <div class="aud-panel" id="aud-panel" hidden></div>
   </div>
 
@@ -761,6 +809,21 @@ document.documentElement.className+=' js';
   </section>
 </div>
 
+<!-- ============ ТРЕНАЖЁРЫ ============ -->
+<div class="page" data-page="trainers" id="pg-trainers">
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Бесплатно</p>
+        <h2>Тренажёры</h2>
+        <p class="muted">Живые процессы, которыми управляете вы: собирайте белок, двигайте хромосомы, запускайте ферменты.</p>
+      </div>
+      <p class="nojs-note">На этом устройстве не запускаются скрипты страницы, поэтому тренажёры не откроются. Откройте сайт в браузере Safari или Chrome.</p>
+      <div id="panel-trainers"></div>
+    </div>
+  </section>
+</div>
+
 <!-- ============ УРОКИ ============ -->
 <div class="page" data-page="lessons" id="pg-lessons">
   <section>
@@ -789,8 +852,8 @@ document.documentElement.className+=' js';
     <div class="wrap d1">
       <div>
         <p class="eyebrow">Диагностика · 60 минут</p>
-        <h1>Узнайте за 60 минут, сколько баллов по биологии наберёт ребёнок — и как добрать до цели</h1>
-        <p class="lead">Преподаватель разберёт пробник, найдёт пробелы по темам и даст план подготовки. План останется у вас.</p>
+        <h1>Узнайте за 60 минут, успевает ли ребёнок подготовиться и как дойти до цели</h1>
+        <p class="lead">Преподаватель проведёт аудит, разберёт мотивацию, выявит слабые и сильные стороны, обсудит страхи и сомнения и даст практические советы по подготовке.</p>
         <a class="btn orange" href="#book">Записаться на диагностику</a>
         <div class="price" data-pb></div>
       </div>
@@ -885,13 +948,13 @@ document.documentElement.className+=' js';
                   <div>
           <p class="eyebrow">Следующий шаг</p>
           <h2 style="margin-top:.6rem">Диагностика с преподавателем</h2>
+          <p style="margin-top:.8rem">Узнайте за 60 минут, успевает ли ребёнок подготовиться и как дойти до цели. Преподаватель:</p>
           <ol>
-            <li>Разбираем пробник или ваши ответы из теста</li>
-            <li>Находим темы, где теряются баллы</li>
-            <li>Определяем точки роста и «якори» для быстрого прогресса</li>
-            <li>Работаем с сомнениями и тревожностью ученика</li>
-            <li>Даём план подготовки до экзамена</li>
-            <li>Подбираем идеальный формат под вас: курс, индивидуальные занятия или комплекс</li>
+            <li>проведёт аудит</li>
+            <li>разберёт мотивацию</li>
+            <li>выявит слабые и сильные стороны</li>
+            <li>обсудит страхи и сомнения</li>
+            <li>даст практические советы по подготовке</li>
           </ol>
           <div class="price" data-pb><span class="pl">Стоимость</span><b class="reg">2 500 ₽</b></div>
         </div>
@@ -922,9 +985,9 @@ document.documentElement.className+=' js';
   <section>
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Курсы и цены</p>
+        <p class="eyebrow">Курсы и стоимость</p>
         <h1 class="h2like">Годовая подготовка к ОГЭ и ЕГЭ по биологии с врачом и педагогом</h1>
-        <p class="muted">Понимание вместо зубрёжки, домашние задания в формате экзамена и регулярный отчёт для родителя.</p>
+        <p class="muted">Понимание вместо зубрёжки, домашние задания в формате экзамена и отчёт для родителя — по желанию.</p>
       </div>
     </div>
   </section>
@@ -975,14 +1038,14 @@ document.documentElement.className+=' js';
         <li>Домашние задания в формате экзамена с проверкой</li>
         <li>Разбор второй части по критериям</li>
         <li>Пробник каждый месяц</li>
-        <li>Регулярный академический отчёт родителю</li>
+        <li>Академический отчёт родителю — по желанию</li>
       </ul>
     </div>
   </section>
   <!-- 7. Тарифы -->
   <section>
     <div class="wrap">
-      <div class="sec-head"><p class="eyebrow">Цены</p><h2>Курсы и занятия</h2><p class="muted">Цены фиксированные. Все занятия онлайн.</p></div>
+      <div class="sec-head"><p class="eyebrow">Стоимость</p><h2>Курсы и занятия</h2><p class="muted">Стоимость фиксированная. Все занятия онлайн.</p></div>
       <div class="plans">
         <article class="plan" data-tariff="course"><p class="eyebrow">Онлайн · в записи</p><h3>Курс теории</h3><p class="p" data-m="6 000" data-unit="в месяц"></p><p class="muted" style="margin:-.6rem 0 0">или 34 500 ₽ за учебный год: доступ сразу и до конца летних каникул текущего учебного года</p><ul><li>Занятия в записи — смотреть в удобное время</li><li>Конспект после каждого занятия</li><li>Домашние задания в формате экзамена</li></ul><a class="btn ghost" href="#diagnostics">Начать с диагностики</a></article>
         <article class="plan" data-tariff="islam"><p class="eyebrow">Индивидуально</p><h3>Занятие с Исламом</h3><p class="p" data-m="2 500" data-unit="за час"></p><ul><li>Онлайн, один на один</li><li>Ведёт Ислам — врач и педагог</li><li>Разбираем темы и пробелы ученика</li></ul><a class="btn ghost" href="#diagnostics">Начать с диагностики</a></article>
@@ -1079,7 +1142,7 @@ document.documentElement.className+=' js';
 
 <div id="test-modal" class="tmodal" role="dialog" aria-modal="true" aria-labelledby="tm-title" hidden>
   <div class="tm-box">
-    <div class="tm-head"><span id="tm-title" class="tm-title"></span><button class="tm-close" id="tm-close" type="button">Выйти из теста ✕</button></div>
+    <div class="tm-head"><span id="tm-title" class="tm-title"></span><button class="tm-close tm-share" id="tm-share" type="button" hidden>Поделиться</button><button class="tm-close" id="tm-close" type="button">Выйти из теста ✕</button></div>
     <div class="tm-body" id="tm-body"></div>
   </div>
 </div>
@@ -1093,10 +1156,11 @@ document.documentElement.className+=' js';
     <div class="fcol">
       <h4>Ученикам и родителям</h4>
       <a href="#tests">Тесты</a>
+      <a href="#trainers">Тренажёры</a>
       <a href="#lessons">Уроки</a>
       <a href="#diagnostics">Диагностика</a>
       <a href="#about">О школе</a>
-      <a href="#courses">Курсы и цены</a>
+      <a href="#courses">Курсы и стоимость</a>
       <a href="#privacy" class="pol" id="pol-link">Обработка персональных данных</a>
       <a href="/offer">Публичная оферта</a>
     </div>
@@ -1114,7 +1178,7 @@ document.documentElement.className+=' js';
 
 // ---------- tests ----------
 const TESTS={
-  oge:{title:'Пробник ОГЭ',kind:'input',back:'subject',qs:[
+  oge:{title:'Пробник ОГЭ · вариант 1',exam:'oge',kind:'input',back:'mocks',qs:[
     {n:1,q:'Растение на подоконнике постепенно поворачивает листья к окну. Какое общее свойство живых организмов иллюстрирует этот пример?',o:[],f:'Одно слово',text:1,a:'раздражимость',alts:['раздражимость','фототропизм'],e:'Способность реагировать на внешние воздействия — раздражимость. Поворот растения к свету называют фототропизмом.'},
     {n:2,q:'Установите соответствие между организмами и царствами живой природы.',cols:[['А) мухомор красный','Б) холерный вибрион','В) клевер луговой','Г) дождевой червь'],['1) Растения','2) Животные','3) Грибы','4) Бактерии']],f:'Запишите цифры в порядке букв АБВГ',a:'3412',e:'Мухомор — гриб, холерный вибрион — бактерия, клевер — растение, дождевой червь — животное.'},
     {n:3,q:'Установите последовательность систематических групп, начиная с самой крупной.',o:['1) вид Ромашка аптечная','2) класс Двудольные','3) род Ромашка','4) отдел Покрытосеменные','5) семейство Сложноцветные'],f:'Последовательность цифр',a:'42531',e:'Отдел → класс → семейство → род → вид.'},
@@ -1133,7 +1197,7 @@ const TESTS={
     {n:16,q:'Какой витамин нужен для нормального свёртывания крови?',o:['1) A','2) C','3) D','4) K'],f:'Одна цифра',a:'4',e:'Витамин K нужен для синтеза факторов свёртывания в печени.'},
     {n:17,q:'Установите последовательность передачи звуковой волны и нервного импульса в органе слуха.',o:['1) слуховые косточки','2) барабанная перепонка','3) наружный слуховой проход','4) улитка внутреннего уха','5) слуховой нерв'],f:'Последовательность цифр',a:'32145',e:'Слуховой проход → барабанная перепонка → молоточек, наковальня, стремечко → улитка → слуховой нерв.'}
   ]},
-  ege:{title:'Пробник ЕГЭ',kind:'input',back:'subject',qs:[
+  ege:{title:'Пробник ЕГЭ · вариант 1',exam:'ege',kind:'input',back:'mocks',qs:[
     {n:1,q:'Как называют метод изучения наследования признаков у человека по родословным?',o:[],f:'Одно слово',text:1,a:'генеалогический',alts:['генеалогический','генеалогия'],e:'Генеалогический метод — составление и анализ родословных.'},
     {n:2,table:['Число хромосом','Количество ДНК'],q:'Как изменятся число хромосом и количество ДНК в ядре дочерней клетки сразу после митоза по сравнению с материнской клеткой до синтетического периода интерфазы?',o:['1) увеличится','2) уменьшится','3) не изменится'],f:'Впишите цифру для каждой величины. Цифры могут повторяться.',a:'33',e:'Митоз даёт клетки с тем же набором 2n2c, что был у материнской клетки до репликации.'},
     {n:3,q:'Белок состоит из 120 аминокислот. Сколько нуклеотидов в участке иРНК, который кодирует этот белок (без стоп-кодона)?',o:[],f:'Число',a:'360',e:'Каждую аминокислоту кодирует триплет: 120 × 3 = 360.'},
@@ -1205,10 +1269,11 @@ const TESTS={
     {q:'Какой фактор относят к биотическим?',o:['Температура','Влажность','Конкуренция','Солёность воды'],a:2,e:'Биотические факторы — это взаимодействия живых организмов. Остальные варианты — абиотические.'}
   ]}
 };
+// меню пробников: вариант 1 — выше, варианты 2 и 3 лежат в tests/exams.json
 const MENUS={
-  subject:{title:'Я ученик · предмет',back:'home',items:[
-    ['oge','9 класс','Пробник ОГЭ','17 заданий в формате первой части ОГЭ'],
-    ['ege','10–11 класс','Пробник ЕГЭ','18 заданий в формате первой части ЕГЭ']]}
+  mocks:{title:'Пробники',back:'home',groups:[
+    ['ОГЭ · 9 класс',[['oge','Вариант 1'],['oge2','Вариант 2'],['oge3','Вариант 3']],'17 заданий в формате первой части'],
+    ['ЕГЭ · 10–11 класс',[['ege','Вариант 1'],['ege2','Вариант 2'],['ege3','Вариант 3']],'18 заданий в формате первой части']]}
 };
 const P=document.getElementById('panel-tests');
 // ---------- результаты тестов посетителя (хранятся в его браузере, уходят вместе с заявкой) ----------
@@ -1266,7 +1331,17 @@ const FB={
 };
 function feedback(key,score){const B=FB[key]||FB[String(key).split('-')[0]];if(!B)return null;let r=B[0][1];for(const [m,x] of B)if(score>=m)r=x;return r}
 const DLG=document.getElementById('test-modal'),DLG_BODY=document.getElementById('tm-body');
-function openModal(title,closeLabel,side){DLG.classList.toggle('side',!!side);document.getElementById('tm-title').textContent=title;document.getElementById('tm-close').textContent=closeLabel||'Выйти из теста ✕';if(DLG.hidden){DLG.hidden=false;document.documentElement.classList.add('modal-open');try{document.getElementById('tm-close').focus({preventScroll:true})}catch(e){}}DLG_BODY.scrollTop=0;return DLG_BODY}
+function openModal(title,closeLabel,side,shareKey){setShare(shareKey,title);DLG.classList.toggle('side',!!side);document.getElementById('tm-title').textContent=title;document.getElementById('tm-close').textContent=closeLabel||'Выйти из теста ✕';if(DLG.hidden){DLG.hidden=false;document.documentElement.classList.add('modal-open');try{document.getElementById('tm-close').focus({preventScroll:true})}catch(e){}}DLG_BODY.scrollTop=0;return DLG_BODY}
+// ---------- поделиться тестом: ссылка вида /#test=ключ открывает нужный тест ----------
+const shareUrl=k=>location.origin+'/#test='+k;
+async function shareLink(btn,text,url){const was=btn.textContent,done=t=>{btn.textContent=t;setTimeout(()=>{btn.textContent=was},2200)};
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(text+' '+url);done('Ссылка скопирована')}catch(e){window.prompt('Скопируйте ссылку:',text+' '+url)}}
+function setShare(k,title){const b=document.getElementById('tm-share');b.hidden=!k;b.onclick=k?()=>shareLink(b,`«${title}» на сайте bio_capybara — попробуй и ты:`,shareUrl(k)):null}
+const friendBtn=`<button class="btn ghost" type="button" data-friend>Поделиться результатом</button>`;
+function bindFriend(root,text,key){root.querySelectorAll('[data-friend]').forEach(b=>b.onclick=()=>shareLink(b,text,shareUrl(key)))}
+// ---------- после теста: Ислам хвалит ученика ----------
+const praiseHTML=t=>`<div class="praise"><span class="pface"><img src="/media/team/islam.jpg" alt="Ислам" width="320" height="320"></span><div class="psay"><b>Ты молодец!</b><p>${t}</p><span class="muted">Ислам, врач и педагог</span></div></div>`;
 function closeModal(){if(!DLG.hidden){DLG.hidden=true;DLG.dispatchEvent(new Event('close'))}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!DLG.hidden)closeModal()});
 DLG.addEventListener('close',()=>{document.documentElement.classList.remove('modal-open');if(location.pathname.indexOf('/r/')===0){try{history.replaceState(null,'','/'+location.search+location.hash)}catch(e){}}DLG_BODY.innerHTML='';if(location.hash==='#privacy'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}});
@@ -1322,15 +1397,36 @@ if(location.hash==='#privacy')setTimeout(openPolicy,0);
 addEventListener('hashchange',()=>{if(location.hash==='#privacy')openPolicy()});
 document.getElementById('tm-close').onclick=closeModal;
 DLG.addEventListener('click',e=>{if(e.target===DLG)closeModal();const a=e.target.closest('a[href^="#"]');if(a)closeModal()});
-const go=k=>{closeModal();k==='close'?0:k==='home'?home():['t1','t2','t3'].includes(k)?runDoc(k):MENUS[k]?menu(k):window.TRAINERS&&TRAINERS[k]?openTrainer(k):run(k)};
+const go=k=>{closeModal();k==='close'?0:k==='home'?home():['t1','t2','t3'].includes(k)?runDoc(k):k==='topics'?topicsHome():MENUS[k]?menu(k):window.TRAINERS&&TRAINERS[k]?openTrainer(k):run(k)};
+const bestOf=title=>{const r=getResults().filter(x=>x.test===title&&x.max);return r.length?r.reduce((a,b)=>b.score/b.max>a.score/a.max?b:a):null};
+const bestHTML=title=>{const b=bestOf(title);return b?`<span class="tmeta best">Лучший результат: ${b.score} из ${b.max}</span>`:''};
+function bindChoices(){P.querySelectorAll('.choice').forEach(b=>b.onclick=()=>go(b.dataset.t));const bk=P.querySelector('#bk');if(bk)bk.onclick=()=>go('home')}
 function menu(key){
   const M=MENUS[key];
-  P.innerHTML=`<div style="display:grid;gap:1.2rem"><p class="eyebrow">${M.title}</p><div class="who">${M.items.map(([k,tag,h,d])=>`<button class="choice" data-t="${k}"><span class="k">${tag}</span><h3>${h}</h3><span class="muted">${d}</span></button>`).join('')}</div><button class="back" id="bk" style="justify-self:start">← Назад</button></div>`;
-  P.querySelectorAll('.choice').forEach(b=>b.onclick=()=>go(b.dataset.t));
-  P.querySelector('#bk').onclick=()=>go(M.back);
+  P.innerHTML=`<div style="display:grid;gap:1.4rem"><button class="back" id="bk" style="justify-self:start">← Ко всем тестам</button>${M.groups.map(([h,items,d])=>`<div><h3 class="colh">${h}</h3><div class="who">${items.map(([k,t])=>`<button class="choice" data-t="${k}"><span class="k">${h.split(' ')[0]}</span><h3>${t}</h3><span class="muted">${d}</span>${bestHTML(`Пробник ${h.split(' ')[0]} · ${t.toLowerCase()}`)}</button>`).join('')}</div></div>`).join('')}</div>`;
+  bindChoices();
 }
-function run(key){
-  const T=TESTS[key];const P=openModal(T.title);let i=0,score=0,tally={};
+// ---------- тематические тесты: вопросы в tests/topics.json ----------
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let TOPICS=null,topicTab=0;
+async function loadTopics(){if(TOPICS)return TOPICS;const d=await loadDoc('topics');
+  d.sections.forEach(s=>s.topics.forEach(t=>{TESTS['th-'+t.id]={title:'Тема: '+t.title,kind:'quiz',back:'topics',bank:t.qs,qs:[]}}));return TOPICS=d.sections}
+async function loadExams(){const d=await loadDoc('exams');Object.entries(d.variants).forEach(([k,v])=>{if(!TESTS[k])TESTS[k]={title:v.title,exam:v.exam,kind:'input',back:'mocks',qs:v.qs}})}
+async function topicsHome(){
+  P.innerHTML='<p class="muted">Загружаем темы…</p>';
+  try{await loadTopics()}catch(e){P.innerHTML='<p>Темы не загрузились. Проверьте интернет и попробуйте ещё раз.</p><div class="row" style="margin-top:1rem"><button class="btn ghost" id="rt">Повторить</button></div>';P.querySelector('#rt').onclick=topicsHome;return}
+  const draw=()=>{P.innerHTML=`<div style="display:grid;gap:1.2rem"><button class="back" id="bk" style="justify-self:start">← Ко всем тестам</button>
+    <div class="tabs" role="tablist" aria-label="Разделы" style="margin:0">${TOPICS.map((s,i)=>`<button class="tab" type="button" role="tab" data-s="${i}" aria-selected="${i===topicTab}">${s.name}</button>`).join('')}</div>
+    <div class="who">${TOPICS[topicTab].topics.map(t=>`<button class="choice" data-t="th-${t.id}"><span class="k">${t.qs.length} вопросов</span><h3>${t.title}</h3>${bestHTML('Тема: '+t.title)||'<span class="muted">С пояснением к каждому ответу</span>'}</button>`).join('')}</div></div>`;
+    P.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{topicTab=+b.dataset.s;draw()});bindChoices()};
+  draw();
+}
+async function run(key){
+  if(!TESTS[key]){const B=openModal('Тест');B.innerHTML='<p class="muted">Загружаем…</p>';
+    try{await(key.startsWith('th-')?loadTopics():loadExams());if(!TESTS[key])throw new Error('no test')}catch(e){B.innerHTML='<div class="result"><p>Тест не загрузился. Проверьте интернет и попробуйте ещё раз.</p><div class="row"><button class="btn ghost" id="rt">Повторить</button></div></div>';B.querySelector('#rt').onclick=()=>run(key);return}
+    if(DLG.hidden)return}
+  const T=TESTS[key];const P=openModal(T.title,null,false,key);let i=0,score=0,tally={};
+  if(T.bank)T.qs=shuf(T.bank).map(q=>{const o=shuf(q.o);return{q:q.q,o,a:o.indexOf(q.o[0]),e:q.e}});
   const backTo=T.back||'home';
   const draw=()=>{
     if(i>=T.qs.length) return finish();
@@ -1396,7 +1492,7 @@ function run(key){
         sol.innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?'Верно':given?'Неверно':'Нет ответа'} · правильный ответ: ${Q.text?Q.alts.join(' или '):Q.a}</p><p class="explain">${Q.e}</p>`;sol.hidden=false;
         rows+=`<tr class="${ok?'ok':'no'}"><td>${Q.n}</td><td>${given?given.replace(/</g,'&lt;'):'—'}</td><td>${Q.text?Q.alts.join(' / '):Q.a}</td><td>${ok?'Верно':'Неверно'}</td></tr>`;
       });
-      const n=T.qs.length,EX=M.exams[key]||{},wrong=[],topics={},answersRec=[];let earned=0,max=0;
+      const n=T.qs.length,EX=M.exams[T.exam]||{},wrong=[],topics={},answersRec=[];let earned=0,max=0;
       T.qs.forEach((Q,k)=>{const d=EX[Q.n]||{t:'cell',p:1},tp=topics[d.t]=topics[d.t]||{of:0,err:0,lost:0,pmax:0};
         const ok=check(Q,boxes(k).map(x=>x.value.trim()).join('')),bsv=boxes(k).map(x=>x.value.trim());
         max+=d.p;tp.of++;tp.pmax+=d.p;if(ok)earned+=d.p;else{tp.err++;tp.lost+=d.p;wrong.push(Q.n)}
@@ -1411,6 +1507,7 @@ function run(key){
       const secs=Math.round((Date.now()-t0)/1000);
       const sm=P.querySelector('#summary');
       sm.innerHTML=`<div class="result docres"><p class="eyebrow">Результат · ${T.title}</p>
+        ${praiseHTML('Пробник решён до конца. Теперь видно, над чем работать.')}
         <p class="q-text" style="margin:0">${M.scoreLine.replace('{s}','<b>'+earned+'</b>').replace('{m}','<b>'+max+'</b>')}</p>
         ${scaleHTML(pos,zone)}
         ${correct<=M.zeroMax?`<p class="zone reveal" style="background:color-mix(in srgb,#d0573f 18%,transparent);color:#d0573f;justify-self:start;margin:0">${M.zeroLine}</p>`:''}
@@ -1420,13 +1517,15 @@ function run(key){
         <p class="strap reveal">${M.written}</p>
         <section class="acts reveal"><h3>${M.weekTitle}</h3><ol>${worst?`<li>${tr?M.stepTrainer.replace('{t}',TESTS[tr].title):M.stepNoTrainer}${tr?` <button class="btn ghost sm" type="button" data-trainer="${tr}">${M.stepTrainerBtn}</button>`:''}</li>`:''}<li>${M.stepRetry}</li></ol></section>
         ${shareHTML(window.__C)}
+        <div class="row reveal">${friendBtn}</div>
         <section class="cta reveal"><h3>${M.ctaHead[zone]}</h3><p>${M.ctaNote}</p>${offerHTML()}<p class="muted fine">${M.ctaSub}</p></section>
         <section class="reveal"><h3 class="zh">${M.tableTitle}</h3><div class="res-wrap"><table class="res"><thead><tr><th>Задание</th><th>Ваш ответ</th><th>Правильный ответ</th><th>Результат</th></tr></thead><tbody>${rows}</tbody></table></div><p class="muted fine">Разбор каждого задания — ниже, под заданием.</p></section>
         <div class="row reveal"><button class="btn ghost" id="again2">Решить заново</button><button class="back" id="other">Выбрать другой тест</button></div></div>`;
       sm.hidden=false;
       recordResult({test:T.title,score:earned,max,label:ZN[zone].n,wrong},{at:new Date().toISOString(),test:T.title,kind:'probnik',score:earned,max,zone,label:ZN[zone].n,answers:answersRec,wrong,
-        topics:bad.map(t=>({name:t.name,lost:t.lost,max:t.pmax})),pos,errTopics:bad.concat(clean).map(t=>({name:t.name,err:t.err,of:t.of}))},{role:'student',exam:key==='oge'?'ОГЭ':'ЕГЭ',goal:G.t});
+        topics:bad.map(t=>({name:t.name,lost:t.lost,max:t.pmax})),pos,errTopics:bad.concat(clean).map(t=>({name:t.name,err:t.err,of:t.of}))},{role:'student',exam:T.exam==='oge'?'ОГЭ':'ЕГЭ',goal:G.t});
       bindShare(sm,window.__C,{msg:c=>bad.length?c.share.mock.replace('{zone}',c.share.zoneWord[zone]).replace('{n}',kt):c.share.mock.replace('{zone}',c.share.zoneWord[zone]).replace('ошибки в {n}','почти без ошибок')});
+      bindFriend(sm,`Мой результат: ${T.title} — ${earned} из ${max}. Попробуй и ты:`,key);
       sm.querySelectorAll('[data-trainer]').forEach(b=>b.onclick=()=>{track('trainer');go(b.dataset.trainer)});
       animateResult(sm);
       P.querySelector('#fin-row').innerHTML=`<button class="btn ghost" id="again3">Решить заново</button><button class="back" id="bk2">← К выбору теста</button>`;
@@ -1448,8 +1547,12 @@ function run(key){
       <p class="score">${head}</p>
       <span class="zone" style="background:color-mix(in srgb,${c} 18%,transparent);color:${c};justify-self:start">${z}</span>
       <p>${t}</p>
+      ${T.kind==='quiz'?praiseHTML('Тест пройден до конца — это уже шаг к экзамену.'):''}
+      <div class="row">${friendBtn}<button class="btn ghost" type="button" id="redo">Пройти ещё раз</button></div>
       ${offerHTML()}
       <div class="row"><button class="back" id="again">${T.back==='close'?'Закрыть':T.back?'Выбрать другой тест':'Пройти другой тест'}</button></div></div>`;
+    bindFriend(P,`Мой результат: ${T.title} — ${score} из ${T.qs.length}. Попробуй и ты:`,key);
+    P.querySelector('#redo').onclick=()=>run(key);
     P.querySelector('#again').onclick=()=>go(backTo);
   };
   // пробник: сначала вопрос о цели, от неё зависят пороги зон и текст результата
@@ -1504,7 +1607,7 @@ async function openPay(){
   const link=location.origin+'/r/'+CUR_RID;
   const priceHTML=t=>prices[t]<regular[t]?`<s>${money(regular[t])}</s> ${money(prices[t])}`:money(prices[t]);
   B.innerHTML=`<form class="pay payform" novalidate><p class="eyebrow">Диагностика</p><h3 class="zh">Разбор с преподавателем: 45 минут в Zoom</h3>
-    <p class="muted" style="margin:0">Карта пробелов по всем темам и план подготовки до экзамена. Стоимость диагностики засчитаем в курс, если продолжите заниматься.</p>
+    <p class="muted" style="margin:0">Преподаватель проведёт аудит, разберёт мотивацию, выявит слабые и сильные стороны, обсудит страхи и сомнения и даст практические советы по подготовке. Стоимость диагностики засчитаем в курс, если продолжите заниматься.</p>
     <fieldset class="pteach"><legend>Преподаватель</legend>
       <label><input type="radio" name="pt" value="Ислам" checked><span>Ислам</span><b>${priceHTML('Ислам')}</b></label></fieldset>
     <label>Имя родителя<input id="pf-parent" autocomplete="name" required maxlength="80"></label>
@@ -1542,7 +1645,7 @@ async function openPay(){
 // кнопки «Записаться» в блоке со скидкой ведут на экран оплаты; на фазе захвата, пока окно теста не закрылось
 document.addEventListener('click',e=>{const a=e.target.closest('.offer a[href="#book"],a[data-cta]');if(a){e.preventDefault();e.stopImmediatePropagation();openPay()}},true);
 document.addEventListener('click',e=>{
-  const mk=e.target.closest('[data-mock]');if(mk){e.preventDefault();closeModal();location.hash='#tests';menu('subject')}
+  const mk=e.target.closest('[data-mock]');if(mk){e.preventDefault();closeModal();location.hash='#tests';menu('mocks')}
   const pl=e.target.closest('[data-plan]');if(pl){e.preventDefault();closeModal();location.hash='#courses';setTimeout(()=>{const t=document.querySelector(`.plan[data-tariff="${pl.dataset.plan}"]`);document.querySelectorAll('.plan').forEach(x=>x.classList.toggle('hot',x===t));if(t)t.scrollIntoView({block:'center',behavior:'smooth'})},80)}
 });
 // ---------- шкала: метка едет слева за 1,5 с, текст появляется после остановки ----------
@@ -1573,14 +1676,14 @@ function bindShare(root,C,ctx){const wrap=root.querySelector('.share');if(!wrap)
 // ---------- запуск теста из файла данных ----------
 loadDoc('common').then(c=>{window.__C=c}).catch(()=>{});
 async function runDoc(id){
-  const B0=openModal({t1:'Тест для родителей',t2:'Подбор формата',t3:'Тест на специальность'}[id]||'Тест');
+  const B0=openModal({t1:'Тест для родителей',t2:'Подбор формата',t3:'Тест по профориентации'}[id]||'Тест',null,false,id);
   B0.innerHTML='<p class="muted">Загружаем тест…</p>';
   let T,C;try{[T,C]=await Promise.all([loadDoc(id),loadDoc('common')])}catch(e){B0.innerHTML='<div class="result"><p>Тест не загрузился. Проверьте интернет и попробуйте ещё раз.</p><div class="row"><button class="btn ghost" id="rt">Повторить</button></div></div>';B0.querySelector('#rt').onclick=()=>runDoc(id);return}
   const B=B0,student=T.who==='student';
   const steps=T.kind==='career'?[...T.questions.map(q=>({q})),{intro:T.partTwo.intro},...T.partTwo.questions.map(q=>({q}))]:T.questions.map(q=>({q}));
   const total=steps.filter(s=>s.q).length;
   let i=0;const picks=[];
-  const start=()=>{B.innerHTML=`<div class="quiz"><p class="eyebrow">${student?'Для ученика':'Для родителей'}</p><h3 class="q-text" style="font-size:1.5rem">${T.title}</h3><p class="muted">${T.sub}</p><div class="row"><button class="btn orange" id="st">${T.start}</button></div></div>`;B.querySelector('#st').onclick=()=>{i=0;draw()}};
+  const start=()=>{B.innerHTML=`<div class="quiz"><p class="eyebrow">${student?'Для ученика':'Для родителей'}</p><h3 class="q-text" style="font-size:1.5rem">${T.title}</h3><p class="muted">${T.sub}</p>${T.warm?`<div class="warm"><span class="pface"><img src="/media/team/islam.jpg" alt="Ислам" width="320" height="320"></span><div><p class="eyebrow">${T.warm.from}</p>${T.warm.text.map(x=>`<p>${x}</p>`).join('')}<ul>${T.warm.points.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`:''}<div class="row"><button class="btn orange" id="st">${T.start}</button></div></div>`;B.querySelector('#st').onclick=()=>{i=0;draw()}};
   const draw=()=>{
     if(i>=steps.length)return finish();
     const S=steps[i];
@@ -1610,7 +1713,7 @@ async function runDoc(id){
         <div class="reveal"><h3 class="zh">${Z.title}</h3><p>${fillN(Z.text,N)}</p></div>${wk}
         ${risks.length?`<section class="risks reveal"><h3>${T.risksTitle}</h3><ul>${risks.map(r=>`<li>${fillN(T.risks[r.id],N)}</li>`).join('')}</ul></section>`:''}
         <section class="acts reveal"><h3>${C.actionsTitle}</h3><ol>${C.actions.map(a=>`<li>${a.replace('{mock}','<a href="#tests" data-mock>Решить пробник</a>')}</li>`).join('')}</ol></section>
-        ${ctaHTML(C,Z.id,false)}`;
+        <div class="row reveal">${friendBtn.replace('результатом','тестом')}</div>${ctaHTML(C,Z.id,false)}`;
       const gm=/(\d+)\s*класс/.exec(optAt(0).t);
       crm={at:new Date().toISOString(),test:'Тест для родителей',kind:'risk',score:sum,max:T.max,zone:Z.id,label:Z.name,answers:answers(),risks:risks.map(r=>fillN(T.risks[r.id],N)),pos};
       meta={role:'parent',exam,grade:gm?gm[1]:'',goal:optAt(1).t};
@@ -1620,7 +1723,7 @@ async function runDoc(id){
       steps.forEach((s,k)=>{const o=optAt(k);Object.entries(o.s||{}).forEach(([c,v])=>{cnt[c]+=v});if(o.flag)flags[o.flag]=true});
       const hit=r=>!r.any||Object.entries(r.any).some(([c,v])=>cnt[c]>=v);
       const R=T.rules.find(r=>hit(r)&&(!r.flag||flags[r.flag]))||T.rules[T.rules.length-1],tf=T.tariffs[R.tariff];
-      html=`<p class="eyebrow">Результат · Подбор формата</p><p class="muted" style="margin:0">${T.resultLabel}</p><h3 class="tariff">${tf.name}</h3><p>${tf.text}</p><p class="strap">${T.strap}</p><div class="row"><a class="btn orange" href="#book" data-cta>${T.primary}</a><a class="btn ghost" href="#courses" data-plan="${tf.card||R.tariff}">${T.secondary}</a></div>`;
+      html=`<p class="eyebrow">Результат · Подбор формата</p><p class="muted" style="margin:0">${T.resultLabel}</p><h3 class="tariff">${tf.name}</h3><p>${tf.text}</p><p class="strap">${T.strap}</p><div class="row"><a class="btn orange" href="#book" data-cta>${T.primary}</a><a class="btn ghost" href="#courses" data-plan="${tf.card||R.tariff}">${T.secondary}</a>${friendBtn.replace('результатом','тестом')}</div>`;
       crm={at:new Date().toISOString(),test:'Подбор формата',kind:'format',score:null,max:null,zone:null,label:tf.name,answers:answers(),extra:'Рекомендован тариф: '+tf.name};
       meta={role:'parent'};
       local={test:'Подбор формата',score:null,max:null,label:tf.name};
@@ -1632,21 +1735,22 @@ async function runDoc(id){
       T.partTwo.questions.forEach((q,k)=>{sum+=optAt(off+k).p||0});
       const Z=zoneOf(T.partTwo.zones,sum),pos=sum/T.partTwo.max*100,S0=sp[0];
       const ztext=fillN(Z.text.replace('{gen}',S0.gen).replace('{dat}',S0.dat),N);
-      html=`<p class="eyebrow">Результат · Тест на специальность</p>
+      html=`<p class="eyebrow">Результат · Тест по профориентации</p>
+        ${praiseHTML('Первый шаг к профессии сделан. Смотри, какая специальность тебе подходит.')}
         <div class="specs">${sp.map((s,k)=>`<article class="spec${k?'':' big'}"><span class="eyebrow">${k?'Тоже подходит':'Больше всего подходит'}</span><h3>${s.name}</h3><p>${s.text}</p></article>`).join('')}</div>
         <p class="strap">${T.strap}</p>${scaleHTML(pos,Z.id)}
         <div class="reveal"><p>${ztext}</p></div>${wk}
-        <div class="row reveal"><a class="btn orange" href="#tests" data-mock>${T.mockButton}</a></div>
-        ${shareHTML(C)}${ctaHTML(C,Z.id,true)}`;
+        ${shareHTML(C)}<div class="row reveal">${friendBtn}</div>${ctaHTML(C,Z.id,true)}`;
       crm={at:new Date().toISOString(),test:'Тест на специальность',kind:'specialty',score:sum,max:T.partTwo.max,zone:Z.id,label:S0.name,answers:answers(),extra:'Топ-3: '+sp.map(s=>s.name.toLowerCase()).join(', '),pos,shown:sp.map(s=>s.name)};
       meta={role:'student'};
       local={test:'Тест на специальность',score:sum,max:T.partTwo.max,label:S0.name+' · '+Z.name};
-      var shareMsg=c=>c.share.t3.replace('{spec}',S0.name.toLowerCase()).replace('{zone}',c.share.zoneWord[Z.id]);
+      var friendMsg=`По тесту по профориентации мне подходит: ${S0.name.toLowerCase()}. Узнай, какая специальность подойдёт тебе:`,shareMsg=c=>c.share.t3.replace('{spec}',S0.name.toLowerCase()).replace('{zone}',c.share.zoneWord[Z.id]);
     }
     B.innerHTML=`<div class="result docres">${html}<div class="row reveal"><button class="back" id="dclose">Закрыть</button></div></div>`;
     B.querySelector('#dclose').onclick=closeModal;
     recordResult(local,crm,meta);
     if(shareMsg)bindShare(B,C,{msg:shareMsg});
+    bindFriend(B,friendMsg||'Пройди тест на bio_capybara:',id);
     B.scrollTop=0;animateResult(B);
   };
   start();
@@ -1679,12 +1783,13 @@ async function runDoc(id){
 const CARDS={
   t1:{k:'Я родитель',h:'Успеет ли ваш ребёнок подготовиться?',m:'⏱ 3 минуты · 8 вопросов',d:'Увидите, в какой зоне риска сейчас подготовка к экзамену и что с этим делать'},
   t2:{k:'Я родитель',h:'Какой формат подготовки подойдёт?',m:'⏱ 3 минуты · 8 вопросов',d:'Подберём формат по характеру ребёнка: какой даст результат, а за какой нет смысла платить'},
-  t3:{k:'Я ученик · профориентация',h:'Какая специальность тебе подходит?',m:'⏱ 3 минуты · 11 вопросов',d:'Узнаешь 3 специальности, которые подходят именно тебе, и насколько ты готов к поступлению'},
-  subject:{k:'Я ученик · предмет',h:'Проверь знания',m:'⏱ от 20 минут',d:'Узнаете балл за первую часть и темы с ошибками. Пробники ОГЭ и ЕГЭ, тренажёры'}
+  t3:{k:'Тест 1',h:'Тест по профориентации',m:'⏱ 3 минуты · 11 вопросов',d:'Какая специальность тебе подходит'},
+  topics:{k:'Тест 2',h:'Тематические тесты',m:'⏱ 5 минут · 8 вопросов в теме',d:'25 тем по всей биологии с пояснением к каждому ответу'},
+  mocks:{k:'Тест 3',h:'Пробники ОГЭ и ЕГЭ',m:'⏱ от 20 минут · по 3 варианта',d:'Балл за первую часть и темы с ошибками'}
 };
 const cardHTML=k=>{const c=CARDS[k];return `<button class="choice" data-t="${k}"><span class="k">${c.k}</span><h3>${c.h}</h3><span class="tmeta">${c.m}</span><span class="muted">${c.d}</span></button>`};
 function home(){
-  P.innerHTML=`<div class="cols2"><div><h3 class="colh">Для родителей</h3><div class="col-cards">${cardHTML('t1')}${cardHTML('t2')}</div></div><div><h3 class="colh">Для учеников</h3><div class="col-cards">${cardHTML('t3')}${cardHTML('subject')}</div></div></div>`;
+  P.innerHTML=`<div class="who three">${['t3','topics','mocks'].map(cardHTML).join('')}</div>`;
   P.querySelectorAll('.choice').forEach(b=>b.onclick=()=>go(b.dataset.t));
 }
 home();
@@ -1695,8 +1800,8 @@ const FRAG={
   teachers:()=>T_ISLAM,
   'teacher-islam':()=>T_ISLAM,
   stats:()=>`<div class="stat"><b>300+</b><span>учеников</span></div><div class="stat"><b>0</b><span>несдач</span></div><div class="stat"><b>8 лет</b><span>онлайн-преподавания</span></div><div class="stat"><b>2</b><span>диплома: врач и педагог</span></div>`,
-  steps:()=>`<div class="step"><span class="n">Шаг 1</span><h3>Урок в записи</h3><p class="muted">Теория по теме на понятных примерах. Смотреть можно в удобное время.</p></div><div class="step"><span class="n">Шаг 2</span><h3>Скрипт-конспект</h3><p class="muted">После урока — конспект с главным по теме.</p></div><div class="step"><span class="n">Шаг 3</span><h3>Домашнее задание</h3><p class="muted">Задания в формате экзамена с проверкой преподавателя.</p></div><div class="step"><span class="n">Шаг 4</span><h3>Отчёт родителю</h3><p class="muted">Что пройдено, где ошибки и как растёт балл.</p></div>`,
-  principles:()=>`<div><p><b>Не просто сдать.</b> Для врача и учёного биология — надёжный старт в профессии.</p></div><div><p><b>Понимание вместо зубрёжки.</b> Каждую тему объясняет врач-педагог на живых примерах.</p></div><div><p><b>Контроль.</b> Родитель видит прогресс и регулярно получает академический отчёт от преподавателя.</p></div><div><p><b>Свежая подача.</b> Без спекуляций на непристойных повестках.</p></div>`,
+  steps:()=>`<div class="step"><span class="n">Шаг 1</span><h3>Урок в записи</h3><p class="muted">Теория по теме на понятных примерах. Смотреть можно в удобное время.</p></div><div class="step"><span class="n">Шаг 2</span><h3>Скрипт-конспект</h3><p class="muted">После урока — конспект с главным по теме.</p></div><div class="step"><span class="n">Шаг 3</span><h3>Домашнее задание</h3><p class="muted">Задания в формате экзамена с проверкой преподавателя.</p></div><div class="step"><span class="n">Шаг 4</span><h3>Отчёт родителю</h3><p class="muted">По желанию: что пройдено, где ошибки и как растёт балл.</p></div>`,
+  principles:()=>`<div><p><b>Не просто сдать.</b> Для врача и учёного биология — надёжный старт в профессии.</p></div><div><p><b>Понимание вместо зубрёжки.</b> Каждую тему объясняет врач-педагог на живых примерах.</p></div><div><p><b>Контроль.</b> Родитель видит прогресс и по желанию получает академический отчёт от преподавателя.</p></div><div><p><b>Свежая подача.</b> Без спекуляций на непристойных повестках.</p></div>`,
   reviews:()=>`<div class="revgroup"><p class="sub">Ученики</p><div class="reviews">${
     rv('85 баллов','Привет!! Биология — 85, чуть огорчила: это совсем не тот результат, который я хотела бы видеть. Но сейчас я уже смирилась, так как сумма хорошая.','Марьям','ЕГЭ')}${
     rv('81 балл','Ислам, здравствуйте! 81!!!! Я ОЧЕНЬ рада🔥🔥🔥 Даже не верится, что всё закончилось. Помню, как в январе 9 класса пришла к вам с нулевыми знаниями и последними надеждами. Очень вам благодарна за те знания, что вы мне дали, — это были мои лучшие 2 с половиной года, ахахахахахах. Спасибо вам огромное!!','Ира','ЕГЭ 2025')}${
@@ -1710,11 +1815,11 @@ document.querySelectorAll('[data-inj]').forEach(e=>{e.innerHTML=FRAG[e.dataset.i
 {const b=document.querySelector('.fcredit-btn'),t=document.getElementById('fcredit-tel');if(b&&t)b.addEventListener('click',()=>{t.hidden=!t.hidden;b.setAttribute('aria-expanded',String(!t.hidden))})}
 renderPrice();
 // ---------- первый экран: «Я родитель» / «Я ученик» ----------
-const AUD={parent:['t1','t2'],student:['t3','subject']};
+const AUD={parent:['t1','t2'],student:['t3','topics','mocks']};
 document.querySelectorAll('[data-aud]').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('[data-aud]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
   const pn=document.getElementById('aud-panel');pn.innerHTML=AUD[b.dataset.aud].map(cardHTML).join('');pn.hidden=false;
-  pn.querySelectorAll('.choice').forEach(c=>c.onclick=()=>{if(c.dataset.t==='subject'){location.hash='#tests';menu('subject')}else go(c.dataset.t)});
+  pn.querySelectorAll('.choice').forEach(c=>c.onclick=()=>{if(c.dataset.t==='topics'||c.dataset.t==='mocks'){location.hash='#tests';go(c.dataset.t)}else go(c.dataset.t)});
   pn.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 // ---------- конспекты к урокам ----------
@@ -1746,7 +1851,7 @@ if(shareBtn)shareBtn.onclick=async()=>{const text='Мам, я прошёл те�
 const EXAM_DATE='2027-06-15'; // предварительная дата ЕГЭ по биологии по проекту расписания; обновить после утверждения
 (function(){const el=document.getElementById('ege-cd');if(!el)return;const d=Math.ceil((new Date(EXAM_DATE+'T10:00:00+03:00')-Date.now())/864e5);
   if(d>0){const m=d%10,t=d%100,w=m===1&&t!==11?'день':[2,3,4].includes(m)&&![12,13,14].includes(t)?'дня':'дней',o=m===1&&t!==11?'остался':'осталось';el.textContent=`До ЕГЭ ${o} ${d} ${w}`}})();
-const PAGES=['home','tests','lessons','about','courses','diagnostics'];
+const PAGES=['home','tests','trainers','lessons','about','courses','diagnostics'];
 const ALIAS={top:'home',benefit:'tests',plans:'courses',book:'diagnostics',lead:'diagnostics'};
 const pageOf=h=>PAGES.includes(h)?h:ALIAS[h]||(h===''?'home':null);
 const NAV=document.querySelector('.nav'),BURGER=document.querySelector('.burger');
@@ -1755,6 +1860,10 @@ const showPage=n=>{document.querySelectorAll('.page').forEach(p=>p.classList.tog
 function route(){const h=location.hash.replace(/^#\/?/,'');
   NAV.classList.remove('open');BURGER.setAttribute('aria-expanded','false');
   if(h==='privacy'||h==='admin'){if(!document.querySelector('.page.on'))showPage('home');return}
+  const dl=h.match(/^test=([\w-]+)$/);
+  if(dl){const k=dl[1],tr=k.startsWith('tr-'),pg=tr?'trainers':'tests';showPage(pg);try{history.replaceState(null,'','#'+pg)}catch(e){}
+    const open=()=>{if(tr?window.TRAINERS&&TRAINERS[k]:['t1','t2','t3'].includes(k)||TESTS[k]||/^(th-[a-z]+|(oge|ege)[23])$/.test(k))go(k)};
+    window.TRAINERS?open():addEventListener('load',open,{once:true});return}
   const n=pageOf(h);if(!n)return;closeModal();showPage(n);
   const t=h==='book'?document.getElementById('book-screen'):null;
   if(t)t.scrollIntoView({block:'start'});else window.scrollTo(0,0)}
@@ -1871,7 +1980,8 @@ function miniQuiz(el,qs,again){
       recordResult({test:'Тренажёр: '+(document.getElementById('tm-title').textContent||''),score,max:qs.length,label:r>=.8?'Тема понятна':r>=.5?'Почти получилось':'Нужно повторить'});
       el.innerHTML=`<div class="result"><p class="eyebrow">Результат</p><p class="score">${score}<span style="font-size:.4em;color:var(--muted)"> / ${qs.length}</span></p>
         <span class="zone" style="background:color-mix(in srgb,${c} 18%,transparent);color:${c};justify-self:start">${r>=.8?'Тема понятна':r>=.5?'Почти получилось':'Посмотрите анимацию ещё раз'}</span>
-        <div class="row"><button class="btn" id="mq-again">Пройти ещё раз</button></div></div>`;
+        <div class="row"><button class="btn" id="mq-again">Пройти ещё раз</button>${friendBtn}</div></div>`;
+      {const tt=document.getElementById('tm-title').textContent,tk=Object.keys(window.TRAINERS).find(x=>window.TRAINERS[x].title===tt);bindFriend(el,`Мой результат в тренажёре «${tt}» — ${score} из ${qs.length}. Попробуй и ты:`,tk)}
       el.querySelector('#mq-again').onclick=()=>miniQuiz(el,again?again():qs,again);return}
     const Q=qs[i];
     el.innerHTML=`<div class="quiz"><div class="q-meta"><span>Проверь себя</span><span>${i+1} / ${qs.length}</span></div>
@@ -2134,11 +2244,11 @@ function mountProtein(P,back){
   const letters=(s,y,cls)=>[...s].map((c,i)=>`<g class="nt ${cls}" style="--i:${i}"><rect x="${X0+i*DX-13}" y="${y-13}" width="26" height="26" rx="6"/><text x="${X0+i*DX}" y="${y+1}" text-anchor="middle" dominant-baseline="middle">${c}</text></g>`).join('');
   const svg=`<svg class="prot" viewBox="0 0 720 330" role="img" aria-label="Биосинтез белка">
     <line x1="10" y1="172" x2="710" y2="172" class="nuc"/><text x="705" y="164" text-anchor="end" class="zone-l">ядро</text><text x="705" y="190" text-anchor="end" class="zone-l">цитоплазма</text>
-    <g id="dna"><text x="34" y="49" class="end">5′</text><text x="532" y="49" class="end">3′</text>${letters(COD,48,'cod')}
-      <g id="tmp"><text x="34" y="79" class="end">3′</text><text x="532" y="79" class="end">5′</text>${letters(TMP,78,'tm')}</g></g>
+    <g id="dna"><text x="34" y="49" class="end">5′</text><text x="532" y="49" class="end">3′</text>${letters(COD,48,'cod')}<text x="550" y="52" class="tag-l">смысловая цепь ДНК</text>
+      <g id="tmp"><text x="34" y="79" class="end">3′</text><text x="532" y="79" class="end">5′</text>${letters(TMP,78,'tm')}<text x="550" y="82" class="tag-l">матричная цепь ДНК</text></g></g>
     <rect id="pol" x="${X0-30}" y="92" width="50" height="58" rx="14" class="pol"/>
     <g id="rib"><ellipse cx="0" cy="258" rx="58" ry="30" class="ribL"/><ellipse cx="0" cy="292" rx="52" ry="13" class="ribS"/></g>
-    <g id="mrna"><text x="34" y="135" class="end">5′</text><text x="532" y="135" class="end">3′</text>${letters(MR,134,'mr')}<text x="34" y="160" class="tag-l" id="mr-l">иРНК</text></g>
+    <g id="mrna"><text x="34" y="135" class="end">5′</text><text x="532" y="135" class="end">3′</text>${letters(MR,134,'mr')}<text x="550" y="138" class="tag-l" id="mr-l">иРНК</text></g>
     ${AA.map((a,k)=>`<g class="trna" id="t${k}" style="--x:${cx(k)}px"><line x1="${cx(k)}" y1="214" x2="${cx(k)}" y2="234" class="stalk"/><rect x="${cx(k)-44}" y="234" width="88" height="22" rx="8" class="tr-b"/><text x="${cx(k)}" y="246" text-anchor="middle" dominant-baseline="middle" class="anti">${ANTI[k]}</text><circle cx="${cx(k)}" cy="202" r="15" class="aa a${k}"/><text x="${cx(k)}" y="203" text-anchor="middle" dominant-baseline="middle" class="aa-t">${a}</text></g>`).join('')}
     <g id="chain"><text x="575" y="232" class="tag-l">пептид</text>${AA.map((a,k)=>`<g class="pep" id="p${k}"><circle cx="${578+k*34}" cy="206" r="15" class="aa a${k}"/><text x="${578+k*34}" y="207" text-anchor="middle" dominant-baseline="middle" class="aa-t">${a}</text></g>`).join('')}</g>
   </svg>`;
@@ -2167,7 +2277,62 @@ function mountProtein(P,back){
     {q:'Сколько аминокислот в пептиде, если в иРНК пять кодонов и последний — УАА?',o:['5','4','15','3'],a:1,e:'Стоп-кодон не кодирует аминокислоту.'},
     {q:'Где в эукариотической клетке идёт транскрипция?',o:['В ядре','На рибосомах','В лизосомах','В комплексе Гольджи'],a:0},
     {q:'Что служит матрицей для трансляции?',o:['ДНК','тРНК','иРНК','рРНК'],a:2,e:'Рибосома считывает кодоны иРНК.'}]);
-  frame(P,[['Анимация',view],['Проверь себя',quiz]],back);
+  // ---------- конструктор: любую цепь можно менять руками ----------
+  const NM={F:'Фен',L:'Лей',S:'Сер',Y:'Тир',C:'Цис',W:'Три',P:'Про',H:'Гис',Q:'Глн',R:'Арг',I:'Иле',M:'Мет',T:'Тре',N:'Асн',K:'Лиз',V:'Вал',A:'Ала',D:'Асп',E:'Глу',G:'Гли'},BS='УЦАГ',TB='FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG';
+  const aa=c=>{const i=[...c].map(x=>BS.indexOf(x));if(c.length<3||i.some(x=>x<0))return'';const l=TB[i[0]*16+i[1]*4+i[2]];return l==='*'?'стоп':NM[l]};
+  const CD={А:'Т',Т:'А',Г:'Ц',Ц:'Г'},toR={А:'У',Т:'А',Г:'Ц',Ц:'Г'},frR={У:'А',А:'Т',Г:'Ц',Ц:'Г'},CR={А:'У',У:'А',Г:'Ц',Ц:'Г'};
+  const KEY={A:'А',T:'Т',G:'Г',C:'Ц',U:'У',F:'А',N:'Т',W:'Ц',E:'У'}; // латинские буквы; F, N, W, E — это А, Т, Ц, У, если забыли переключить раскладку
+  const letter=k=>{const u=k.toUpperCase();return 'АТГЦУ'.includes(u)?u:KEY[u]||''};
+  const ROWS=[['cod','Смысловая цепь ДНК','5′','3′'],['tm','Матричная цепь ДНК','3′','5′'],['mr','иРНК','5′','3′']];
+  const maker=main=>{
+    let m=[...TMP],row='tm',pos=0,scan=-1,timer=0;
+    const get=(r,i)=>m[i]===' '?'':r==='tm'?m[i]:r==='cod'?CD[m[i]]:toR[m[i]];
+    const put=(r,i,L)=>{if(!L){m[i]=' ';return true}
+      if(r==='mr'){if(L==='Т')L='У';m[i]=frR[L];return true}
+      if(L==='У')return false;m[i]=r==='tm'?L:CD[L];return true};
+    const stop=()=>{clearInterval(timer);timer=0;scan=-1};
+    const draw=msg=>{
+      const n=m.length/3,mr=m.map((_,i)=>get('mr',i)||'·').join(''),cods=mr.match(/.{3}/g),acid=cods.map(aa),si=acid.indexOf('стоп'),upto=si<0?n:si,lim=scan<0?upto:Math.min(upto,scan+1);
+      const pep=acid.slice(0,lim).map(x=>x||'?');
+      main.innerHTML=`<p class="muted tr-lead">Нажмите на любую букву и впишите свою — кнопками или с клавиатуры. Остальные цепи перестроятся сами.</p>
+        <div class="gene-wrap"><table class="gene"><tbody>${ROWS.map(([r,nm,a,b])=>`<tr class="${r}"><th scope="row">${nm}</th><td class="ge">${a}</td>${Array.from({length:n},(_,k)=>`<td class="gt${scan===k?' on':''}">${[0,1,2].map(j=>{const i=k*3+j,L=get(r,i);return `<button type="button" class="gc${r===row&&i===pos?' sel':''}" data-r="${r}" data-i="${i}" aria-label="${nm}, ${i+1}: ${L||'пусто'}">${L||'·'}</button>`}).join('')}</td>`).join('')}<td class="ge">${b}</td></tr>`).join('')}
+        <tr class="an"><th scope="row">Антикодоны тРНК</th><td></td>${cods.map((c,k)=>`<td class="gt">${acid[k]&&acid[k]!=='стоп'&&k<upto?[...c].map(x=>CR[x]).join(''):'—'}</td>`).join('')}<td></td></tr>
+        <tr class="ac"><th scope="row">Аминокислоты</th><td></td>${acid.map((x,k)=>`<td class="gt ${x==='стоп'?'st':''}${scan===k?' on':''}">${k>upto?'—':x||'?'}</td>`).join('')}<td></td></tr></tbody></table></div>
+        <div class="row gk">${['А','Т','Г','Ц','У'].map(L=>`<button type="button" class="btn ghost" data-l="${L}">${L}</button>`).join('')}<button type="button" class="btn ghost" data-l="">Стереть</button></div>
+        <div class="row"><button type="button" class="btn" data-a="go">▶ Собрать белок</button><button type="button" class="btn ghost" data-a="rnd">Случайный ген</button><button type="button" class="btn ghost" data-a="clr">Очистить</button><button type="button" class="btn ghost" data-a="add" ${n>=7?'disabled':''}>+ триплет</button><button type="button" class="btn ghost" data-a="del" ${n<=2?'disabled':''}>− триплет</button></div>
+        <div class="tr-card"><p class="eyebrow">Пептид</p><div class="pepline">${pep.length?pep.map((x,k)=>`<span class="pa" style="--h:${(k*67)%360}">${x}</span>`).join('<i>–</i>'):'<span class="muted">пусто</span>'}</div><p aria-live="polite" class="muted">${msg||(m.includes(' ')?'Заполните все буквы.':acid[0]!=='Мет'?'Первый кодон не АУГ. В клетке трансляция обычно начинается со старт-кодона АУГ.':si<0?'Стоп-кодона нет: попробуйте сделать последний кодон УАА, УАГ или УГА.':'Есть старт-кодон и стоп-кодон — белок собран.')}</p></div>`;
+      main.querySelectorAll('.gc').forEach(b=>b.onclick=()=>{stop();row=b.dataset.r;pos=+b.dataset.i;draw();foc()});
+      main.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>type(b.dataset.l));
+      main.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;stop();
+        if(a==='rnd'){const k=m.length/3,ok=[];for(const x of BS)for(const y of BS)for(const z of BS){const q=aa(x+y+z);if(q!=='стоп')ok.push(x+y+z)}const s='АУГ'+Array.from({length:k-2},()=>ok[Math.random()*ok.length|0]).join('')+['УАА','УАГ','УГА'][Math.random()*3|0];m=[...s].map(x=>frR[x])}
+        if(a==='clr'){m=m.map(()=>' ');pos=0}
+        if(a==='add')m=m.concat([' ',' ',' ']);
+        if(a==='del'){m=m.slice(0,-3);pos=Math.min(pos,m.length-1)}
+        if(a==='go'){if(m.includes(' '))return draw('Сначала заполните все буквы.');scan=0;draw('Рибосома читает кодон 1.');timer=setInterval(()=>{if(!main.isConnected||!main.querySelector('.gene'))return stop();if(scan>=upto||scan>=n-1){stop();draw();return}scan++;draw(scan<upto?`Рибосома читает кодон ${scan+1}.`:'Стоп-кодон: синтез закончен.')},RM?300:900);return}
+        draw()})};
+    const foc=()=>{const b=main.querySelector('.gc.sel');if(b)b.focus({preventScroll:true})};
+    const type=L=>{stop();if(!put(row,pos,L))return draw('В ДНК нет урацила: он есть только в РНК.');const was=L==='Т'&&row==='mr';if(L&&pos<m.length-1)pos++;draw(was?'В РНК вместо тимина урацил — поставили У.':'');foc()};
+    const onKey=e=>{if(!e.target.classList||!e.target.classList.contains('gc')||e.ctrlKey||e.metaKey||e.altKey)return;
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pos=Math.max(0,Math.min(m.length-1,pos+(e.key==='ArrowRight'?1:-1)));draw();foc()}
+      else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();const k=ROWS.findIndex(x=>x[0]===row)+(e.key==='ArrowDown'?1:-1);if(ROWS[k]){row=ROWS[k][0];draw();foc()}}
+      else if(e.key==='Backspace'||e.key==='Delete'){e.preventDefault();type('')}
+      else if(e.key.length===1){const L=letter(e.key);if(L){e.preventDefault();type(L)}}};
+    main.addEventListener('keydown',onKey);draw();return()=>{stop();main.removeEventListener('keydown',onKey)}};
+  // ---------- сам построй иРНК по матрице ----------
+  const build=main=>{
+    const M=Array.from({length:12},()=>'АТГЦ'[Math.random()*4|0]),right=M.map(x=>toR[x]);
+    main.innerHTML=`<p class="muted tr-lead">Впишите иРНК по матричной цепи ДНК. Помните: в РНК вместо тимина урацил.</p>
+      <div class="gene-wrap"><table class="gene"><tbody><tr class="tm"><th scope="row">Матричная цепь ДНК</th><td class="ge">3′</td>${[0,1,2,3].map(k=>`<td class="gt">${M.slice(k*3,k*3+3).map(x=>`<span class="gc">${x}</span>`).join('')}</td>`).join('')}<td class="ge">5′</td></tr>
+      <tr class="mr"><th scope="row">иРНК</th><td class="ge">5′</td>${[0,1,2,3].map(k=>`<td class="gt">${[0,1,2].map(j=>`<input class="gc" maxlength="1" autocomplete="off" aria-label="иРНК, ${k*3+j+1}">`).join('')}</td>`).join('')}<td class="ge">3′</td></tr></tbody></table></div>
+      <div class="row gk">${['А','У','Г','Ц'].map(L=>`<button type="button" class="btn ghost" data-l="${L}">${L}</button>`).join('')}</div><div class="row"><button type="button" class="btn" data-c>Проверить</button><button type="button" class="btn ghost" data-re>Новое задание</button></div><p class="muted" aria-live="polite" data-m></p>`;
+    const I=[...main.querySelectorAll('input.gc')],msg=main.querySelector('[data-m]');let cur=0;
+    const enter=(i,L)=>{I[i].value=L;I[i].classList.remove('ok','no');if(L&&I[i+1]){cur=i+1;I[cur].focus()}};
+    I.forEach((x,i)=>{x.onfocus=()=>{cur=i};x.oninput=()=>enter(i,letter(x.value.slice(-1)));x.onkeydown=e=>{if(e.key==='Backspace'&&!x.value&&I[i-1])I[i-1].focus()}});
+    main.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>enter(cur,b.dataset.l));
+    main.querySelector('[data-c]').onclick=()=>{let ok=0;I.forEach((x,i)=>{const g=x.value===right[i];ok+=g;x.classList.toggle('ok',g);x.classList.toggle('no',!g)});
+      msg.innerHTML=ok===12?`<b>Всё верно!</b> Пептид: ${right.join('').match(/.{3}/g).map(aa).join('–')}.`:`Верно ${ok} из 12.${I.some(x=>x.value==='Т')?' Тимина в РНК нет — нужен урацил.':' Исправьте красные клетки.'}`};
+    main.querySelector('[data-re]').onclick=()=>build(main)};
+  frame(P,[['Анимация',view],['Конструктор',maker],['Собери иРНК',build],['Проверь себя',quiz]],back);
 }
 
 // =============== ОСМОС ===============
@@ -2180,11 +2345,12 @@ function mountOsmos(P,back){
    'pl-iso':['Изотонический раствор','равная концентрация','Потоки воды уравновешены, протопласт прилегает к стенке без сильного давления.'],
    'pl-hyper':['Гипертонический раствор','раствор соли или сахара','Вода уходит из вакуоли, протопласт сжимается и отходит от клеточной стенки — это плазмолиз. В чистой воде идёт обратный процесс — деплазмолиз.']};
   const view=main=>{
-    let cell='rbc',sol='iso';
+    let cell='rbc',sol='iso',c=.9;const CN={hypo:0,iso:.9,hyper:3};
     const dots=n=>Array.from({length:n},(_,i)=>{const a=(i*137.5)%360*Math.PI/180,r=120+((i*53)%60);return `<circle cx="${(210+r*Math.cos(a)).toFixed(0)}" cy="${(150+r*.62*Math.sin(a)).toFixed(0)}" r="3.2" class="salt"/>`}).join('');
     const arrows=Array.from({length:8},(_,i)=>{const a=i*Math.PI/4,x=210+92*Math.cos(a),y=150+80*Math.sin(a),deg=a*180/Math.PI;return `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${deg.toFixed(0)})"><g class="w"><path d="M-12 0H10M4 -6L10 0L4 6" /></g></g>`}).join('');
     main.innerHTML=`<div class="seg" role="group" aria-label="Клетка"><button data-c="rbc" aria-pressed="true">Эритроцит</button><button data-c="pl" aria-pressed="false">Растительная клетка</button></div>
       <div class="seg" role="group" aria-label="Раствор"><button data-s="hypo" aria-pressed="false">Гипотонический</button><button data-s="iso" aria-pressed="true">Изотонический</button><button data-s="hyper" aria-pressed="false">Гипертонический</button></div>
+      <label class="osm-r">Концентрация NaCl снаружи: <b data-cv>0,9%</b><input type="range" min="0" max="3" step="0.1" value="0.9" data-cr></label>
       <div class="tr-grid"><div class="osm-wrap"><svg class="osm" viewBox="0 0 420 300" role="img" aria-label="Клетка в растворе"><rect x="0" y="0" width="420" height="300" rx="18" class="bath"/>
         <g id="salts"></g>
         <g id="rbc" class="cellg"><g class="sc"><circle cx="210" cy="150" r="62" class="rbc"/><circle cx="210" cy="150" r="28" class="rbc-in"/></g><path id="cren" class="rbc crenp" d="${(()=>{let d='';for(let i=0;i<=36;i++){const a=i/36*2*Math.PI,r=40+(i%2?5:0);d+=(i?'L':'M')+(210+r*Math.cos(a)).toFixed(1)+' '+(150+r*Math.sin(a)).toFixed(1)}return d+'Z'})()}"/><text x="210" y="248" text-anchor="middle" class="osm-l" id="burst">гемолиз</text></g>
@@ -2192,14 +2358,14 @@ function mountOsmos(P,back){
         <g id="arr">${arrows}</g></svg></div>
         <div class="tr-card"><div class="tr-info" aria-live="polite"></div></div></div>`;
     const $=s=>main.querySelector(s);
-    const upd=()=>{const k=cell+'-'+sol,T=TXT[k];main.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cell));main.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sol));
-      $('#salts').innerHTML=dots(sol==='hypo'?4:sol==='iso'?16:40);$('.bath').dataset.s=sol;
+    const upd=()=>{sol=c<.8?'hypo':c<=1?'iso':'hyper';const k=cell+'-'+sol,T=TXT[k];$('[data-cv]').textContent=String(c).replace('.',',')+'%';$('[data-cr]').value=c;main.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cell));main.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sol));
+      $('#salts').innerHTML=dots(Math.round(2+c*13));$('.bath').dataset.s=sol;
       $('#rbc').style.display=cell==='rbc'?'':'none';$('#pl').style.display=cell==='pl'?'':'none';
-      const sc=$('#rbc .sc');sc.style.transform=sol==='hypo'?'scale(1.38)':'scale(1)';sc.style.opacity=sol==='hyper'?0:1;sc.classList.toggle('burst',sol==='hypo');$('#cren').style.opacity=sol==='hyper'?1:0;$('#burst').style.opacity=sol==='hypo'?1:0;
-      $('.proto').style.transform=sol==='hyper'?'scale(.62)':sol==='hypo'?'scale(1.04)':'scale(.97)';$('#pl-l').textContent=sol==='hyper'?'плазмолиз':sol==='hypo'?'тургор':'';
+      const sc=$('#rbc .sc');const bst=c<.3,cr=cl((c-1.1)/.6);sc.style.transform=`scale(${c<.9?lp(1.38,1,c/.9):lp(1,.72,cl((c-.9)/1))})`;sc.style.opacity=1-cr;sc.classList.toggle('burst',bst);$('#cren').style.opacity=cr;$('#burst').style.opacity=bst?1:0;
+      $('.proto').style.transform=`scale(${c<.9?lp(1.04,.97,c/.9):lp(.97,.6,cl((c-.9)/2.1))})`;$('#pl-l').textContent=sol==='hyper'?'плазмолиз':sol==='hypo'?'тургор':'';
       $('#arr').className.baseVal=sol==='hypo'?'in':sol==='hyper'?'out':'eq';
-      $('.tr-info').innerHTML=`<p class="eyebrow">${T[1]}</p><h3>${T[0]}</h3><p>${T[2]}</p><p class="muted">Осмос — движение воды через полупроницаемую мембрану из менее концентрированного раствора в более концентрированный.</p>`};
-    main.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cell=b.dataset.c;upd()});main.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sol=b.dataset.s;upd()});upd();
+      $('.tr-info').innerHTML=`<p class="eyebrow">${c===CN[sol]?T[1]:String(c).replace('.',',')+'% NaCl'}</p><h3>${T[0]}</h3><p>${k==='rbc-hypo'&&!bst?'Снаружи солей меньше, вода входит в эритроцит, и он набухает. Сдвиньте ползунок к нулю, чтобы увидеть гемолиз.':T[2]}</p><p class="muted">Осмос — движение воды через полупроницаемую мембрану из менее концентрированного раствора в более концентрированный.</p>`};
+    main.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cell=b.dataset.c;upd()});main.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{c=CN[b.dataset.s];upd()});$('[data-cr]').oninput=e=>{c=+e.target.value;upd()};upd();
   };
   const quiz=main=>miniQuiz(main,[
     {q:'Что произойдёт с эритроцитом в дистиллированной воде?',o:['Сморщится','Набухнет и лопнет','Не изменится','Разделится'],a:1,e:'Вода входит в клетку, где солей больше. Это гемолиз.'},
@@ -2207,54 +2373,9 @@ function mountOsmos(P,back){
     {q:'Почему лекарства для капельниц разводят 0,9% раствором NaCl?',o:['Он стерилен','Он изотоничен плазме крови','В нём нет воды','Он гипертоничен'],a:1},
     {q:'Куда движется вода при осмосе?',o:['Из более концентрированного раствора в менее концентрированный','Из менее концентрированного раствора в более концентрированный','Всегда в клетку','Всегда из клетки'],a:1},
     {q:'Почему растительная клетка не лопается в чистой воде?',o:['У неё нет вакуоли','Её удерживает клеточная стенка','Вода в неё не входит','Она выводит воду сократительной вакуолью'],a:1,e:'Прочная целлюлозная стенка выдерживает давление — возникает тургор.'}]);
-  frame(P,[['Анимация',view],['Проверь себя',quiz]],back);
-}
-
-// =============== МИТОЗ И МЕЙОЗ ===============
-function mountDivision(P,back){
-  const M='#e8762c',F='#3d7fd6',LA=50,LB=30;
-  const rod=(x,y,len,col,tip)=>`<rect x="${x-3.5}" y="${y-len/2}" width="7" height="${len}" rx="3.5" fill="${col}"/>${tip?`<rect x="${x-3.5}" y="${y+len/2-len*.38}" width="7" height="${len*.38}" rx="3.5" fill="${tip}"/>`:''}`;
-  const dbl=(x,y,len,col,t1,t2)=>rod(x-4.5,y,len,col,t1)+rod(x+4.5,y,len,col,t2)+`<circle cx="${x}" cy="${y}" r="3.6" class="cen"/>`;
-  const one=(x,y,len,col,tip)=>rod(x,y,len,col,tip)+`<circle cx="${x}" cy="${y}" r="3" class="cen"/>`;
-  const cell=(x,y,rx,ry)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" class="dcell"/>`;
-  const nuc=(x,y,r,dash)=>`<circle cx="${x}" cy="${y}" r="${r}" class="dnuc${dash?' dash':''}"/>`;
-  const sp=(px,py,pts)=>pts.map(([x,y])=>`<line x1="${px}" y1="${py}" x2="${x}" y2="${y}" class="spin"/>`).join('')+`<circle cx="${px}" cy="${py}" r="4" class="pole"/>`;
-  const MIT=[
-   ['Интерфаза','2n4c','Клетка растёт, в синтетическом периоде ДНК удваивается: каждая хромосома теперь из двух сестринских хроматид.',()=>cell(260,150,150,110)+nuc(260,150,72)+`<g opacity=".55">${dbl(228,128,LA,M)+dbl(292,124,LA,F)+dbl(238,182,LB,M)+dbl(284,182,LB,F)}</g>`],
-   ['Профаза','2n4c','Хромосомы спирализуются и становятся видны. Ядерная оболочка распадается, центриоли расходятся к полюсам, формируется веретено деления.',()=>cell(260,150,150,110)+nuc(260,150,78,1)+`<g transform="rotate(-25 228 128)">${dbl(228,128,LA,M)}</g><g transform="rotate(30 296 126)">${dbl(296,126,LA,F)}</g><g transform="rotate(50 232 186)">${dbl(232,186,LB,M)}</g><g transform="rotate(-40 290 186)">${dbl(290,186,LB,F)}</g>`+`<circle cx="150" cy="150" r="4" class="pole"/><circle cx="370" cy="150" r="4" class="pole"/>`],
-   ['Метафаза','2n4c','Хромосомы выстраиваются по экватору клетки. Нити веретена прикрепляются к центромерам. Лучшее время, чтобы посчитать хромосомы.',()=>cell(260,150,150,110)+sp(125,150,[[260,76],[260,136],[260,183],[260,221]])+sp(395,150,[[260,76],[260,136],[260,183],[260,221]])+dbl(260,76,LA,M)+dbl(260,136,LA,F)+dbl(260,183,LB,M)+dbl(260,221,LB,F)],
-   ['Анафаза','4n4c','Центромеры делятся, сестринские хроматиды расходятся к противоположным полюсам. Каждая хроматида становится самостоятельной хромосомой.',()=>cell(260,150,178,100)+sp(95,150,[[160,76],[160,136],[160,183],[160,221]])+sp(425,150,[[360,76],[360,136],[360,183],[360,221]])+[[76,LA,M],[136,LA,F],[183,LB,M],[221,LB,F]].map(([y,l,c])=>one(160,y,l,c)+one(360,y,l,c)).join('')],
-   ['Телофаза','2n2c','Вокруг хромосом формируются ядра, цитоплазма делится. Получаются две клетки с таким же набором хромосом, как у материнской.',()=>[150,370].map(x=>cell(x,150,100,95)+nuc(x,150,58)+one(x-26,138,LA,M)+one(x-8,142,LA,F)+one(x+14,160,LB,M)+one(x+30,160,LB,F)).join('')]];
-  const MEI=[
-   ['Профаза I','2n4c','Гомологичные хромосомы сближаются и образуют пары — биваленты (конъюгация). Они обмениваются участками — кроссинговер. Отсюда двухцветные хроматиды.',()=>cell(260,150,150,110)+nuc(260,150,82,1)+dbl(238,128,LA,M,null,F)+dbl(254,128,LA,F,M,null)+dbl(290,184,LB,M)+dbl(306,184,LB,F)],
-   ['Метафаза I','2n4c','Биваленты выстраиваются по экватору: гомологи смотрят к разным полюсам. Как они повернутся — случайно, отсюда независимое наследование.',()=>cell(260,150,150,110)+sp(125,150,[[244,98],[244,190]])+sp(395,150,[[276,98],[276,190]])+dbl(244,98,LA,M,null,F)+dbl(276,98,LA,F,M,null)+dbl(244,190,LB,F)+dbl(276,190,LB,M)],
-   ['Анафаза I','2n4c','К полюсам расходятся целые гомологичные хромосомы, каждая из двух хроматид. Набор у полюсов становится гаплоидным.',()=>cell(260,150,178,100)+sp(95,150,[[160,98],[160,190]])+sp(425,150,[[360,98],[360,190]])+dbl(160,98,LA,M,null,F)+dbl(160,190,LB,F)+dbl(360,98,LA,F,M,null)+dbl(360,190,LB,M)],
-   ['Телофаза I','n2c','Образуются две клетки. В каждой гаплоидный набор, но хромосомы всё ещё двухроматидные. Перед вторым делением ДНК не удваивается.',()=>[[150,M,F,null,F],[370,F,M,M,null]].map(([x,a,b,t1,t2])=>cell(x,150,100,95)+nuc(x,150,58)+dbl(x-16,135,LA,a,t1,t2)+dbl(x+20,165,LB,b)).join('')],
-   ['Метафаза II','n2c','В обеих клетках хромосомы выстраиваются по экватору, к центромерам прикрепляются нити веретена.',()=>[[150,M,F,null,F],[370,F,M,M,null]].map(([x,a,b,t1,t2])=>cell(x,150,100,95)+sp(x-80,150,[[x,105],[x,185]])+sp(x+80,150,[[x,105],[x,185]])+dbl(x,105,LA,a,t1,t2)+dbl(x,185,LB,b)).join('')],
-   ['Анафаза II','2n2c','Сестринские хроматиды расходятся к полюсам, как в анафазе митоза. В каждой клетке временно 2n2c.',()=>[[150,M,F,null,F],[370,F,M,M,null]].map(([x,a,b,t1,t2])=>cell(x,150,108,90)+one(x-55,105,LA,a,t1)+one(x+55,105,LA,a,t2)+one(x-55,185,LB,b)+one(x+55,185,LB,b)).join('')],
-   ['Телофаза II','nc','Образуются четыре гаплоидные клетки. Из-за кроссинговера и случайного расхождения все они генетически разные.',()=>[[68,M,null,F],[192,M,F,F],[328,F,M,M],[452,F,null,M]].map(([x,a,t,b])=>`<circle cx="${x}" cy="150" r="56" class="dcell"/>`+one(x-12,145,LA,a,t)+one(x+14,155,LB,b)).join('')]];
-  const view=main=>{
-    let mode='mit',halt=null;
-    main.innerHTML=`<div class="seg" role="group" aria-label="Тип деления"><button data-d="mit" aria-pressed="true">Митоз</button><button data-d="mei" aria-pressed="false">Мейоз</button></div>
-      <p class="muted tr-lead">Клетка с 2n = 4. <span style="color:${M};font-weight:700">Оранжевые</span> хромосомы — от матери, <span style="color:${F};font-weight:700">синие</span> — от отца.</p>
-      <div class="div-wrap"><svg class="divs" viewBox="0 0 520 300" role="img" aria-label="Деление клетки"><g id="dv"></g></svg></div>
-      <div class="tr-card wide"><div class="tr-info" aria-live="polite"></div><div class="ctlbox"></div></div>`;
-    const $=s=>main.querySelector(s);
-    const run=()=>{if(halt)halt();const L=mode==='mit'?MIT:MEI;main.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===mode));
-      const S=stepper(L.length,i=>{const g=$('#dv');g.innerHTML=L[i][3]();g.classList.remove('fade');void g.getBBox();g.classList.add('fade');
-        $('.tr-info').innerHTML=`<p class="eyebrow">${mode==='mit'?'Митоз':'Мейоз'} · шаг ${i+1} из ${L.length}</p><h3>${L[i][0]} <span class="chip" style="--c:var(--orange)">${L[i][1]}</span></h3><p>${L[i][2]}</p>`},{auto:3600});
-      $('.ctlbox').innerHTML=S.html;halt=S.attach($('.ctlbox'))};
-    main.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{mode=b.dataset.d;run()});run();
-    return ()=>halt&&halt();
-  };
-  const quiz=main=>miniQuiz(main,[
-    {q:'Сколько хромосом и молекул ДНК в метафазе митоза клетки человека (2n = 46)?',o:['46 хромосом, 46 ДНК','46 хромосом, 92 ДНК','92 хромосомы, 92 ДНК','23 хромосомы, 46 ДНК'],a:1,e:'2n4c: хромосомы двухроматидные.'},
-    {q:'В какой фазе происходит кроссинговер?',o:['Профаза I','Метафаза I','Анафаза II','Интерфаза'],a:0},
-    {q:'Что расходится к полюсам в анафазе I мейоза?',o:['Сестринские хроматиды','Гомологичные хромосомы','Только центриоли','Ядрышки'],a:1},
-    {q:'Какой набор в клетках после телофазы II?',o:['2n2c','n2c','nc','2n4c'],a:2},
-    {q:'Какой набор в анафазе митоза?',o:['2n4c','4n4c','2n2c','n2c'],a:1},
-    {q:'Почему перед вторым делением мейоза нет удвоения ДНК?',o:['Хромосомы уже двухроматидные','Клетка погибает','ДНК разрушается','Так бывает только у растений'],a:0}]);
-  frame(P,[['Анимация',view],['Проверь себя',quiz]],back);
+  const predict=main=>{const A=['Набухнет и лопнет','Не изменится','Сморщится'],B=['Тургор: протопласт прижат к стенке','Почти не изменится','Плазмолиз: протопласт отойдёт от стенки'];
+    choose(main,'Предскажите, что станет с клеткой.',[['Эритроцит в дистиллированной воде',A,0,TXT['rbc-hypo'][2]],['Эритроцит в 0,9% NaCl',A,1,TXT['rbc-iso'][2]],['Эритроцит в 3% NaCl',A,2,TXT['rbc-hyper'][2]],['Клетка лука в чистой воде',B,0,TXT['pl-hypo'][2]],['Клетка лука в крепком растворе соли',B,2,TXT['pl-hyper'][2]],['Клетка лука в изотоническом растворе',B,1,TXT['pl-iso'][2]]],'Вы понимаете, куда движется вода при осмосе.')};
+  frame(P,[['Анимация',view],['Предскажи результат',predict],['Проверь себя',quiz]],back);
 }
 
 // =============== РЕШЁТКА ПЕННЕТА ===============
@@ -2290,52 +2411,299 @@ function mountPunnett(P,back){
   frame(P,[['Решётка',view],['Задачи',main=>miniQuiz(main,gen(),gen)]],back);
 }
 
-// =============== ОБЩИЙ ДВИЖОК «СЦЕНЫ» ===============
-function mountScenes(P,back,cfg){
-  const view=main=>{
-    main.innerHTML=`${cfg.lead?`<p class="muted tr-lead">${cfg.lead}</p>`:''}<div class="scn-wrap"><svg class="scn ${cfg.cls||''}" viewBox="${cfg.vb}" role="img" aria-label="${esc(cfg.title)}"><g id="sc"></g></svg></div>
-      ${cfg.legend?`<div class="legend">${cfg.legend.map(([c,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>`:''}
-      <div class="tr-card wide"><div class="tr-info" aria-live="polite"></div><div class="ctlbox"></div></div>`;
-    const g=main.querySelector('#sc'),info=main.querySelector('.tr-info');
-    const S=stepper(cfg.steps.length,i=>{g.innerHTML=cfg.steps[i][2]();g.classList.remove('fade');void g.getBBox();g.classList.add('fade');
-      info.innerHTML=`<p class="eyebrow">Шаг ${i+1} из ${cfg.steps.length}</p><h3>${cfg.steps[i][0]}</h3><p>${cfg.steps[i][1]}</p>`},{auto:cfg.auto||4200});
-    const c=main.querySelector('.ctlbox');c.innerHTML=S.html;return S.attach(c);
-  };
-  frame(P,[['Анимация',view],['Проверь себя',main=>miniQuiz(main,cfg.quiz)]],back);
+// =============== ДВИЖОК НЕПРЕРЫВНОЙ АНИМАЦИИ ===============
+// draw(t) рисует кадр; t идёт плавно от 0 до последнего шага, поэтому процесс можно смотреть, останавливать и перематывать
+const cl=x=>Math.max(0,Math.min(1,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)},sg=(t,a,b)=>sm((t-a)/(b-a)),lp=(a,b,k)=>a+(b-a)*k;
+function flow(main,cfg){
+  const n=cfg.steps.length,D=cfg.dur||2200;let t=0,raf=0,shown=-1;
+  main.innerHTML=`${cfg.lead?`<p class="muted tr-lead">${cfg.lead}</p>`:''}<div class="scn-wrap"><svg class="${cfg.cls||'scn'}" viewBox="${cfg.vb}" role="img" aria-label="${esc(cfg.title)}"><g class="fl"></g></svg></div>
+    ${cfg.legend?`<div class="legend">${cfg.legend.map(([c,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>`:''}
+    <div class="tr-card wide"><div class="tr-info" aria-live="polite"></div>${cfg.bare?'':`<input class="fl-range" type="range" min="0" max="${n-1}" step="0.01" value="0" aria-label="Перемотка анимации"><div class="row tr-ctl"><button class="btn" type="button" data-a="play">▶ Смотреть</button><button class="btn ghost" type="button" data-a="prev">← Шаг</button><button class="btn ghost" type="button" data-a="next">Шаг →</button><span class="tr-count"></span></div>`}</div>`;
+  const $=q=>main.querySelector(q),g=$('.fl'),info=$('.tr-info'),rg=$('.fl-range'),pb=$('[data-a="play"]');
+  const set=v=>{t=Math.max(0,Math.min(n-1,v));g.innerHTML=cfg.draw(t);if(rg)rg.value=t;
+    const k=Math.min(n-1,Math.ceil(t-.02));if(k!==shown){shown=k;const S=cfg.steps[k];info.innerHTML=`<p class="eyebrow">${cfg.eyebrow?cfg.eyebrow+' · ':''}шаг ${k+1} из ${n}</p><h3>${S[0]}${S[2]?` <span class="chip" style="--c:var(--orange)">${S[2]}</span>`:''}</h3><p>${S[1]}</p>`;if($('.tr-count'))$('.tr-count').textContent=`${k+1} / ${n}`}};
+  const halt=()=>{cancelAnimationFrame(raf);raf=0;if(pb)pb.textContent='▶ Смотреть'};
+  const to=(v,done)=>{cancelAnimationFrame(raf);v=Math.max(0,Math.min(n-1,v));if(RM){set(v);raf=0;done&&done();return}
+    const a=t,t0=performance.now(),d=Math.abs(v-a)*D;if(!d){done&&done();return}
+    const f=now=>{const k=Math.min(1,(now-t0)/d);set(lp(a,v,k));if(k<1&&main.isConnected)raf=requestAnimationFrame(f);else{raf=0;done&&done()}};raf=requestAnimationFrame(f)};
+  if(rg){rg.oninput=()=>{halt();set(+rg.value)};
+    pb.onclick=()=>{if(raf){halt();return}if(t>=n-1.01)set(0);pb.textContent='❚❚ Пауза';to(n-1,halt)};
+    $('[data-a="prev"]').onclick=()=>{halt();to(Math.ceil(t-.02)-1)};$('[data-a="next"]').onclick=()=>{halt();to(Math.floor(t+.02)+1)}}
+  set(0);return{halt,to,set,info,get t(){return t}};
 }
-const bz=(a,b,c,t)=>[(1-t)*(1-t)*a[0]+2*(1-t)*t*b[0]+t*t*c[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*b[1]+t*t*c[1]];
-const bzPath=(a,b,c,t0,t1)=>{let d='';const n=24;for(let k=0;k<=n;k++){const t=t0+(t1-t0)*k/n,[x,y]=bz(a,b,c,t);d+=(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return d};
+const flowTab=cfg=>main=>flow(main,cfg).halt;
+// перетаскивание внутри SVG: move получает координаты viewBox
+function dragSVG(svg,el,move,end){
+  const pt=e=>{const m=svg.getScreenCTM(),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m.inverse())};
+  el.style.touchAction='none';el.style.cursor='grab';
+  el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(x){}
+    const mv=ev=>{const p=pt(ev);move(p.x,p.y)},up=ev=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);const p=pt(ev);end&&end(p.x,p.y)};
+    el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
+}
+// задание «выбери верный вариант»: список карточек [вопрос, варианты, номер верного, пояснение]
+function choose(main,lead,items,fin,onOk){
+  let i=0,err=0;const L=shuffle(items);
+  const draw=()=>{if(i>=L.length){main.innerHTML=`<div class="tr-card"><h3>${err?`Готово. Ошибок: ${err}`:'Всё верно с первого раза!'}</h3><p>${fin}</p><div class="row"><button class="btn" type="button" data-re>Ещё раз</button></div></div>`;main.querySelector('[data-re]').onclick=()=>choose(main,lead,items,fin,onOk);return}
+    const [q,o,a,e]=L[i];main.innerHTML=`<p class="muted tr-lead">${lead}</p><div class="tr-card"><p class="eyebrow">${i+1} из ${L.length}</p><h3>${q}</h3><div class="pick">${o.map((x,k)=>`<button class="opt" type="button" data-k="${k}">${x}</button>`).join('')}</div><p class="muted" aria-live="polite" data-m></p></div>`;
+    main.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const m=main.querySelector('[data-m]');
+      if(+b.dataset.k===a){b.classList.add('right');main.querySelectorAll('[data-k]').forEach(x=>x.disabled=true);m.innerHTML=`<b>Верно.</b> ${e} <button class="btn sm" type="button" data-n>Дальше</button>`;m.querySelector('[data-n]').onclick=()=>{i++;draw()}}
+      else{err++;b.disabled=true;b.classList.add('wrong','shake');m.textContent='Не так. Подумайте ещё.'}})};
+  draw();
+}
 
 // =============== РЕПЛИКАЦИЯ ДНК ===============
 function mountReplication(P,back){
-  const B='#3d7fd6',G='#2f8a57',O='#e0731b',V='#8b5cf6';
-  const TOP=[[40,64],[250,64],[380,140]],BOT=[[40,246],[250,246],[380,170]],NT=[[40,84],[250,84],[372,146]],NB=[[40,226],[250,226],[372,164]];
-  const rungs=(x0,x1,y0,y1)=>{let s='';for(let x=x0;x<=x1;x+=18)s+=`<line x1="${x}" y1="${y0+4}" x2="${x}" y2="${y1-4}" class="rung"/>`;return s};
-  const line=(d,c,w=5,extra='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" ${extra}/>`;
+  const B='#3d7fd6',G='#2f8a57',O='#e0731b',V='#8b5cf6',X0=40,X1=690;
+  const FR=[[40,108],[120,188],[200,268],[280,348],[360,428],[440,508],[520,588],[600,690]];
   const lbl=(x,y,t,a='start',c='')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="sl" ${c?`style="fill:${c}"`:''}>${t}</text>`;
-  const ends=(x0,x1,y,l,r)=>lbl(x0-8,y+4,l,'end')+lbl(x1+8,y+4,r);
-  const fork=()=>line(bzPath(...TOP,0,1),B)+line(bzPath(...BOT,0,1),B)+line('M380 140H690',B)+line('M380 170H690',B)+rungs(390,684,140,170)+lbl(30,58,'5′','end')+lbl(30,256,'3′','end')+lbl(700,144,'3′')+lbl(700,174,'5′');
-  const heli=()=>`<circle cx="388" cy="155" r="15" fill="${O}" opacity=".9"/>`+lbl(408,120,'хеликаза','start',O);
-  const frag=[[.04,.3],[.36,.62],[.68,.92]];
-  const lag=(primers,joined)=>joined?line(bzPath(...NT,.04,.92),G,5,'class="draw"')+[.33,.65].map(t=>{const[x,y]=bz(...NT,t);return `<circle cx="${x}" cy="${y}" r="6" fill="${V}"/>`}).join('')+lbl(60,26,'ДНК-лигаза сшивает фрагменты','start',V)
-    :frag.map(([a,b])=>line(bzPath(...NT,b,a),G,5,'class="draw" marker-end="url(#arG)"')+(primers?line(bzPath(...NT,b-.06,b),O,6):'')).join('')+lbl(60,26,'запаздывающая цепь: фрагменты Оказаки ←','start',G);
-  const lead=(pol)=>line(bzPath(...NB,0,.93),G,5,'class="draw" marker-end="url(#arG)"')+line(bzPath(...NB,0,.05),O,6)+(pol?(()=>{const[x,y]=bz(...NB,.95);return `<ellipse cx="${x}" cy="${y}" rx="17" ry="12" fill="${G}" opacity=".35" stroke="${G}"/>`})():'')+lbl(60,284,'ведущая цепь: непрерывно →','start',G);
-  const defs=`<defs><marker id="arG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${G}"/></marker></defs>`;
-  const steps=[
-   ['Молекула ДНК','Две антипараллельные цепи: одна идёт 5′→3′, другая 3′→5′. Цепи соединены водородными связями между комплементарными нуклеотидами.',()=>defs+line('M40 140H690',B)+line('M40 170H690',B)+rungs(50,684,140,170)+ends(40,690,140,'5′','3′')+ends(40,690,170,'3′','5′')],
-   ['Репликационная вилка','Фермент хеликаза разрывает водородные связи и раскручивает ДНК. Цепи расходятся, образуется репликационная вилка. Каждая старая цепь станет матрицей.',()=>defs+fork()+heli()],
-   ['Праймеры','ДНК-полимераза не умеет начинать цепь с нуля. Сначала праймаза ставит короткие затравки из РНК — праймеры.',()=>defs+fork()+heli()+line(bzPath(...NB,0,.05),O,6)+frag.map(([a,b])=>line(bzPath(...NT,b-.06,b),O,6)).join('')+lbl(60,26,'праймеры (РНК)','start',O)],
-   ['Ведущая цепь','ДНК-полимераза наращивает новую цепь только в направлении 5′→3′. На матрице 3′→5′ это получается непрерывно, вслед за вилкой.',()=>defs+fork()+heli()+lead(1)+frag.map(([a,b])=>line(bzPath(...NT,b-.06,b),O,6)).join('')],
-   ['Запаздывающая цепь','На второй матрице синтез идёт в обратную сторону от вилки, короткими кусками — фрагментами Оказаки. У каждого фрагмента свой праймер.',()=>defs+fork()+heli()+lead(1)+lag(1,0)],
-   ['Сшивание фрагментов','Праймеры удаляются и заменяются ДНК. Фермент ДНК-лигаза сшивает фрагменты Оказаки в одну цепь.',()=>defs+fork()+heli()+line(bzPath(...NB,0,.93),G,5)+lbl(60,284,'ведущая цепь','start',G)+lag(0,1)],
-   ['Две дочерние молекулы','Каждая новая молекула ДНК состоит из одной старой и одной новой цепи. Такой способ называют полуконсервативным. Молекулы идентичны исходной.',()=>defs+line('M40 74H690',B)+line('M40 104H690',G,5,'class="draw"')+rungs(50,684,74,104)+line('M40 206H690',G,5,'class="draw"')+line('M40 236H690',B)+rungs(50,684,206,236)+lbl(40,56,'дочерняя молекула 1')+lbl(40,188,'дочерняя молекула 2')],
-   ['Теломеры и недорепликация','На конце линейной хромосомы последний праймер удаляют, а достроить это место нечем: дочерняя цепь становится короче. Концы защищены теломерами — повторами ТТАГГГ. Теломераза удлиняет их в стволовых, половых и опухолевых клетках.',()=>defs+line('M40 120H690',B)+`<rect x="40" y="112" width="130" height="16" rx="8" fill="${O}" opacity=".35"/>`+line('M150 150H690',G,5,'class="draw"')+line('M40 150H150',O,4,'stroke-dasharray="6 6"')+rungs(160,684,120,150)+lbl(40,100,'теломера: повторы ТТАГГГ','start',O)+lbl(40,178,'праймер удалён — конец не достроен','start',O)+lbl(420,214,'с каждым делением теломеры укорачиваются','middle')]];
-  mountScenes(P,back,{title:'Репликация ДНК',vb:'0 0 720 296',steps,legend:[[B,'материнская цепь'],[G,'новая цепь'],[O,'праймер (РНК)'],[V,'лигаза']],quiz:[
+  const F=t=>t<1?lp(X0,290,sm(t)):t<2?290:t<3?lp(290,345,t-2):t<4?lp(345,440,t-3):t<5?440:t<6?lp(440,860,sm(t-5)):860;
+  const sep=(x,f)=>15+76*sm((f-x)/130);
+  const strand=(f,sgn,a,b,off,c,w=5,ex='')=>{if(b-a<1)return'';let d='';for(let x=a;x<b+8;x+=8){const q=Math.min(x,b),y=155+sgn*(sep(q,f)-off);d+=(d?'L':'M')+q.toFixed(1)+' '+y.toFixed(1);if(q===b)break}return `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" ${ex}/>`};
+  const draw=t=>{
+    const f=F(t),al=1-sg(t,6.1,6.6);let s='';
+    if(al>0){
+      let m='';
+      const lead=t<2?0:Math.min(X1,lp(62,f-70,t<3?sm((t-2)):1)),prim=sg(t,1,2),lig=sg(t,4,4.8);
+      // пары оснований: старая ДНК впереди вилки и новые пары позади
+      for(let x=50;x<=684;x+=18){const sp=sep(x,f);if(sp<24)m+=`<line x1="${x}" y1="${155-sp+4}" x2="${x}" y2="${155+sp-4}" class="rung"/>`;
+        else if(x<lead)m+=`<line x1="${x}" y1="${155+sp-22}" x2="${x}" y2="${155+sp-4}" class="rung"/>`}
+      m+=strand(f,-1,X0,X1,0,B)+strand(f,1,X0,X1,0,B);
+      if(prim>0){const pe=lp(X0,62,prim);m+=strand(f,1,X0,pe,22,t<5?O:G,6)}
+      if(lead>62)m+=strand(f,1,62,lead,22,G)+(t<5.9&&lead<X1?`<circle cx="${lead}" cy="${155+sep(lead,f)-22}" r="13" fill="${G}" opacity=".45" stroke="${G}"/>`:'');
+      let joinEnd=0;
+      FR.forEach(([a,b],k)=>{const need=b+70;if(f<need-.5&&k<7||k===7&&f<760)return;
+        let pr=prim,fill;
+        if(t<=5){const tk=need<=345?3:3+cl((need-345)/95);fill=sg(t,tk,Math.min(4,tk+.45)+.02);if(k>2)pr=cl((t-tk)/.08)}
+        else{fill=k<4?1:sm((f-need)/50);pr=1}
+        const p0=b-14*pr,left=lp(p0,a,fill);
+        if(fill>0)m+=strand(f,-1,left,p0,22,G);
+        m+=strand(f,-1,p0,b,22,lig>.5||t>5?G:O,6);
+        for(let x=50;x<=684;x+=18)if(x>left&&x<b){const sp=sep(x,f);m+=`<line x1="${x}" y1="${155-sp+4}" x2="${x}" y2="${155-sp+22}" class="rung"/>`}
+        if(fill>.02&&fill<.98)m+=`<circle cx="${left}" cy="${155-sep(left,f)+22}" r="11" fill="${G}" opacity=".45" stroke="${G}"/>`;
+        if(k>0){const x=(FR[k-1][1]+a)/2,y=155-sep(x,f)+22,j=t<=5?sg(t,4+.2*k,4.25+.2*k):k<4?1:fill;
+          if(j>0)m+=strand(f,-1,FR[k-1][1],lp(FR[k-1][1],a,j),22,G)
+          if(t>4&&t<5&&j>0&&j<1)m+=`<circle cx="${x}" cy="${y}" r="9" fill="${V}"/>`+lbl(x,y+28,'лигаза','middle',V)}
+      });
+      if(t>0.02&&f<705)m+=`<circle cx="${f}" cy="155" r="16" fill="${O}" opacity=".92"/>`+lbl(f+20,112,'хеликаза','start',O);
+      m+=lbl(X0-8,155-sep(X0,f)+4,'5′','end')+lbl(X0-8,155+sep(X0,f)+4,'3′','end')+lbl(X1+8,155-sep(X1,f)+4,'3′')+lbl(X1+8,155+sep(X1,f)+4,'5′');
+      if(t>1.3&&t<=2.4)m+=lbl(60,28,'праймеры (РНК)','start',O);
+      if(t>2.4&&t<6)m+=lbl(60,290,'ведущая цепь: непрерывно →','start',G);
+      if(t>3.2&&t<5)m+=lbl(60,28,'запаздывающая цепь: фрагменты Оказаки ←','start',G);
+      if(t>5.8)m+=lbl(60,28,'дочерняя молекула 1')+lbl(60,290,'дочерняя молекула 2');
+      s+=`<g opacity="${al.toFixed(2)}">${m}</g>`;
+    }
+    if(t>6.3){const a2=sg(t,6.3,6.7),k=sg(t,6.65,6.95);let m=`<line x1="40" y1="120" x2="690" y2="120" stroke="${B}" stroke-width="5"/><rect x="40" y="110" width="130" height="20" rx="9" fill="${O}" opacity=".3"/><line x1="150" y1="150" x2="690" y2="150" stroke="${G}" stroke-width="5"/><g opacity="${1-k}" transform="translate(0 ${k*50})"><line x1="40" y1="150" x2="146" y2="150" stroke="${O}" stroke-width="6"/></g>`;
+      for(let x=160;x<=684;x+=18)m+=`<line x1="${x}" y1="124" x2="${x}" y2="146" class="rung"/>`;
+      m+=lbl(40,98,'теломера: повторы ТТАГГГ','start',O)+`<g opacity="${k}">${lbl(40,182,'праймер удалён — конец не достроен','start',O)}</g>`;
+      s+=`<g opacity="${a2.toFixed(2)}">${m}</g>`}
+    return s};
+  const cfg={title:'Репликация ДНК',vb:'0 0 720 304',draw,legend:[[B,'материнская цепь'],[G,'новая цепь'],[O,'праймер (РНК)'],[V,'лигаза']],steps:[
+   ['Молекула ДНК','Две антипараллельные цепи: одна идёт 5′→3′, другая 3′→5′. Они соединены водородными связями.'],
+   ['Репликационная вилка','Хеликаза разрывает водородные связи и раскручивает ДНК. Каждая старая цепь станет матрицей.'],
+   ['Праймеры','ДНК-полимераза не умеет начинать цепь с нуля. Праймаза ставит короткие затравки из РНК.'],
+   ['Ведущая цепь','ДНК-полимераза наращивает цепь только в направлении 5′→3′. На матрице 3′→5′ она идёт непрерывно, вслед за вилкой.'],
+   ['Запаздывающая цепь','На второй матрице синтез идёт в обратную сторону от вилки, фрагментами Оказаки. У каждого свой праймер.'],
+   ['Сшивание фрагментов','Праймеры удаляются и заменяются ДНК. Лигаза сшивает фрагменты Оказаки.'],
+   ['Две дочерние молекулы','В каждой молекуле одна старая и одна новая цепь. Такой способ называют полуконсервативным.'],
+   ['Теломеры и недорепликация','Последний праймер удаляют, а достроить конец нечем: дочерняя цепь короче. Концы защищают теломеры, их удлиняет теломераза в стволовых, половых и опухолевых клетках.']]};
+  const enzymes=main=>{
+    main.innerHTML='<div data-st></div><div class="tr-card"><p class="eyebrow" data-q></p><div class="pick"></div><p class="muted" aria-live="polite" data-m></p></div>';
+    const $=q=>main.querySelector(q),S=flow($('[data-st]'),Object.assign({},cfg,{bare:1,lead:'Вы управляете репликацией: выбирайте фермент, который нужен сейчас.'}));
+    const T=[['Хеликаза',1,'Раскрутите двойную спираль'],['Праймаза',2,'Поставьте затравки'],['ДНК-полимераза',4,'Постройте новые цепи'],['ДНК-лигаза',5,'Сшейте фрагменты Оказаки']];let i=0,err=0,busy=0;
+    const ask=()=>{if(i>=T.length){$('[data-q]').textContent='Репликация завершена';$('[data-m]').textContent=err?`Ошибок: ${err}.`:'Без ошибок!';$('.pick').innerHTML='<button class="btn" type="button">Ещё раз</button>';$('.pick button').onclick=()=>{S.halt();enzymes(main)};S.to(6);return}
+      $('[data-q]').textContent=`${i+1} из ${T.length}. ${T[i][2]}`};
+    shuffle([...T.map(x=>x[0]),'РНК-полимераза','Пепсин']).forEach(nm=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=nm;b.onclick=()=>{if(busy||i>=T.length)return;
+      if(nm===T[i][0]){b.classList.add('right');b.disabled=true;busy=1;$('[data-m]').textContent='Верно, смотрите, что делает фермент.';S.to(T[i][1],()=>{busy=0;i++;ask()})}
+      else{err++;b.classList.add('wrong','shake');$('[data-m]').textContent='Сейчас нужен другой фермент.';setTimeout(()=>b.classList.remove('wrong','shake'),600)}};$('.pick').appendChild(b)});
+    ask();return S.halt};
+  frame(P,[['Анимация',flowTab(cfg)],['Управляй ферментами',enzymes],['Проверь себя',main=>miniQuiz(main,[
     {q:'Почему репликацию называют полуконсервативной?',o:['Копируется только половина молекулы','Каждая дочерняя молекула содержит одну старую и одну новую цепь','Половина нуклеотидов берётся из старой ДНК','Она идёт только в половине клеток'],a:1},
     {q:'В каком направлении ДНК-полимераза наращивает цепь?',o:['3′→5′','5′→3′','В обоих','Зависит от клетки'],a:1},
     {q:'Что такое фрагменты Оказаки?',o:['Обрывки старой ДНК','Короткие участки запаздывающей цепи','Праймеры','Теломерные повторы'],a:1},
     {q:'Какой фермент раскручивает двойную спираль?',o:['Лигаза','Хеликаза','Праймаза','Теломераза'],a:1},
-    {q:'Почему хромосомы укорачиваются при каждом делении?',o:['Не удаётся достроить конец дочерней цепи после удаления праймера','Ферменты разрушают ДНК','Теряются гены','Так происходит только у бактерий'],a:0,e:'У бактерий ДНК кольцевая, у них этой проблемы нет.'}]});
+    {q:'Почему хромосомы укорачиваются при каждом делении?',o:['Не удаётся достроить конец дочерней цепи после удаления праймера','Ферменты разрушают ДНК','Теряются гены','Так происходит только у бактерий'],a:0,e:'У бактерий ДНК кольцевая, у них этой проблемы нет.'}])]],back);
+}
+
+// =============== СТРОЕНИЕ ГЕНА И СПЛАЙСИНГ ===============
+function mountGene(P,back){
+  const R=[['промотор',70,'pr'],['экзон 1',90,'ex'],['интрон',70,'in'],['экзон 2',90,'ex'],['интрон',70,'in'],['экзон 3',90,'ex'],['терминатор',60,'pr']];
+  let x0=60;const POS=R.map(([t,w,c])=>{const p={t,w,c,x:x0};x0+=w;return p}),rna=POS.slice(1,6);
+  const tx=(x,y,s,c='sl',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
+  const cap=(x,y,o)=>`<g opacity="${o}"><circle cx="${x-12}" cy="${y+15}" r="11" class="cap"/>${tx(x-12,y+18,'кэп','ion')}</g>`;
+  const tail=(x,y,o)=>`<g opacity="${o}">${tx(x+6,y+20,'ААААА','polya','start')}</g>`;
+  const draw=t=>{
+    let s='';const euk=1-sg(t,4.05,4.3);
+    if(euk>0){let m='';const dna=1-sg(t,1.1,1.9),p=cl(t),px=lp(130,540,p);
+      if(dna>0){m+=`<g opacity="${dna.toFixed(2)}">${tx(60,34,'ДНК','sl','start')}${POS.map(q=>`<rect x="${q.x}" y="42" width="${q.w}" height="30" class="g-${q.c}"/>${tx(q.x+q.w/2,90,q.t)}`).join('')}${t>0&&t<1?`<ellipse cx="${px}" cy="57" rx="30" ry="26" class="pol2"/>`:''}</g>`;
+        if(t>0&&t<=1)m+=`<line x1="${px}" y1="72" x2="${px}" y2="150" class="rung"/>`}
+      const sp=sg(t,2,2.75),lo=sg(t,2.75,3),mv=sg(t,3,4),gap=lp(70,10,sp)*(1-lo),y=lp(150,232,mv),w=270+2*gap,st=335-w/2;
+      let x=st;
+      rna.forEach(q=>{const ww=q.c==='in'?gap:q.w;const vis=t>=1?1:cl((px-q.x)/q.w);
+        if(q.c==='ex'){if(vis>0)m+=`<rect x="${x}" y="${y}" width="${ww*vis}" height="30" class="g-ex"/>${vis>.95?tx(x+ww/2,y+20,q.t,'ion'):''}`}
+        else if(sp===0){if(vis>0)m+=`<rect x="${x}" y="${y}" width="${ww*vis}" height="30" class="g-in"/>${vis>.95?tx(x+ww/2,y+48,'интрон'):''}`}
+        else{const op=1-sg(t,3,3.3),up=lo*18+sg(t,3,3.3)*30,h=lp(0,92,sp),cx=x+ww/2,hw=lp(35,5,sp);if(op>0)m+=`<g opacity="${op.toFixed(2)}"><path d="M${cx-hw} ${y-up} C${cx-hw-28*sp} ${y-up-h} ${cx+hw+28*sp} ${y-up-h} ${cx+hw} ${y-up}" class="loop"/>${tx(cx,y-up-h*.75-6,'интрон')}</g>`}
+        x+=ww});
+      const co=sg(t,1.1,1.7);m+=cap(st-(1-co)*40,y,co)+tail(st+w+(1-co)*40,y,co);
+      if(t>.2&&t<2)m+=tx(st,140,'про-иРНК','sl','start');
+      if(t>2.6&&t<3.2)m+=tx(335,208,'сплайсосома вырезает интроны');
+      if(t>3){m+=`<g opacity="${sg(t,3,3.2)}"><path d="M20 200H270M400 200H700" class="nucm"/>${tx(690,192,'ядро','sl','end')}${tx(690,218,'цитоплазма','sl','end')}${tx(335,192,'ядерная пора')}</g>`}
+      if(t>3.8)m+=tx(335,282,'зрелая иРНК идёт к рибосомам');
+      s+=`<g opacity="${euk.toFixed(2)}">${m}</g>`}
+    if(t>4.2){const o=sg(t,4.2,4.4),p=sg(t,4.35,5),px=lp(130,520,p);
+      s+=`<g opacity="${o.toFixed(2)}">${tx(60,34,'ДНК бактерии','sl','start')}<rect x="60" y="42" width="70" height="30" class="g-pr"/><rect x="130" y="42" width="400" height="30" class="g-ex"/>${tx(330,62,'ген без интронов','ion')}<ellipse cx="${px}" cy="57" rx="28" ry="26" class="pol2"/><path d="M${px} 74 C${px} 120 ${px-20} 140 ${Math.max(130,px-60)} 140 H130" class="mrna" fill="none"/>${tx(60,145,'иРНК','sl','start')}${[0,1,2].map(i=>{const rx=lp(135,px-70,cl(p-i*.18));return p>i*.18+.05?`<ellipse cx="${rx}" cy="132" rx="20" ry="13" class="rib"/>${Array.from({length:Math.max(1,Math.round((p-i*.18)*7))},(_,k)=>`<circle cx="${rx-k*4}" cy="${154+k*9}" r="5" class="cap"/>`).join('')}`:''}).join('')}${tx(360,262,'транскрипция и трансляция идут одновременно')}</g>`}
+    return s};
+  const cfg={title:'Строение гена',vb:'0 0 720 296',draw,dur:2600,legend:[['#8a8f98','промотор, терминатор'],['#e0731b','экзоны'],['#b9c3d3','интроны']],steps:[
+   ['Ген эукариот','Ген начинается с промотора — к нему присоединяется РНК-полимераза. Экзоны несут информацию о белке, интроны потом вырежут.'],
+   ['Транскрипция','РНК-полимераза переписывает ген целиком, вместе с интронами. Получается незрелая про-иРНК.'],
+   ['Процессинг','На 5′-конец добавляется кэп, на 3′-конец — поли(А)-хвост. Они защищают иРНК и помогают рибосоме её узнать.'],
+   ['Сплайсинг','Интроны сворачиваются в петли и вырезаются, экзоны сшиваются. Это делает сплайсосома.'],
+   ['Зрелая иРНК','Остались экзоны, кэп и хвост. Зрелая иРНК выходит из ядра к рибосомам.'],
+   ['А у прокариот?','У бактерий обычно нет интронов и нет ядра. Рибосомы читают иРНК ещё до конца транскрипции.']]};
+  const hands=main=>{
+    const n=3+(Math.random()*2|0);let seg=[];for(let i=1;i<=n;i++){seg.push(['ex','экзон '+i]);if(i<n)seg.push(['in','интрон'])}
+    let L=null,Rr=null,err=0,sel=null;
+    const draw=msg=>{const left=seg.filter(x=>x[0]==='in').length,done=!left&&L==='кэп'&&Rr==='ААААА';
+      main.innerHTML=`<p class="muted tr-lead">Превратите про-иРНК в зрелую иРНК: поставьте кэп и хвост на нужные концы и вырежьте лишнее нажатием.</p>
+        <div class="tr-card"><div class="row"><button class="btn ghost sm" type="button" data-sel="кэп" aria-pressed="${sel==='кэп'}">Кэп</button><button class="btn ghost sm" type="button" data-sel="ААААА" aria-pressed="${sel==='ААААА'}">Поли(А)-хвост</button><span class="muted">${sel?'Теперь нажмите на конец молекулы':'Выберите деталь или нажмите на участок'}</span></div>
+        <div class="rna-row"><button class="rna-end" type="button" data-end="L">${L||'5′'}</button>${seg.map(([c,t],i)=>`<button class="rna-s ${c}" type="button" data-i="${i}">${t}</button>`).join('')}<button class="rna-end" type="button" data-end="R">${Rr||'3′'}</button></div>
+        <p aria-live="polite">${done?`<b>Готово: зрелая иРНК!</b> ${err?`Ошибок: ${err}.`:'Без ошибок.'} Она может выходить из ядра.`:msg||`Осталось вырезать интронов: ${left}.`}</p>${done?'<div class="row"><button class="btn" type="button" data-re>Новый ген</button></div>':''}</div>`;
+      main.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{sel=b.dataset.sel;draw()});
+      main.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(seg[i][0]==='in'){seg.splice(i,1);draw('Интрон вырезан, экзоны сшиты.')}else{err++;draw('Это экзон: он кодирует белок, вырезать его нельзя.')}});
+      main.querySelectorAll('[data-end]').forEach(b=>b.onclick=()=>{if(!sel)return draw('Сначала выберите кэп или хвост.');const w=b.dataset.end;
+        if((w==='L')===(sel==='кэп')){if(w==='L')L=sel;else Rr=sel;sel=null;draw('Верно.')}else{err++;draw('Не тот конец: кэп ставят на 5′, хвост — на 3′.')}});
+      const re=main.querySelector('[data-re]');if(re)re.onclick=()=>hands(main)};
+    draw()};
+  frame(P,[['Анимация',flowTab(cfg)],['Вырежи интроны',hands],['Проверь себя',main=>miniQuiz(main,[
+    {q:'Какие участки гена вырезаются при сплайсинге?',o:['Экзоны','Интроны','Промотор','Кэп'],a:1},
+    {q:'Что присоединяет РНК-полимеразу перед транскрипцией?',o:['Терминатор','Промотор','Экзон','Поли(А)-хвост'],a:1},
+    {q:'Где происходит сплайсинг у эукариот?',o:['В ядре','На рибосоме','В лизосоме','В комплексе Гольджи'],a:0},
+    {q:'Чем гены бактерий обычно отличаются от генов эукариот?',o:['В них нет интронов','В них нет экзонов','У них нет промотора','Их иРНК не транслируется'],a:0}])]],back);
+}
+
+// =============== СИМБИОГЕНЕЗ ===============
+function mountSymbio(P,back){
+  const t_=(x,y,s,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="sl">${s}</text>`;
+  const host=(dent)=>{let d='';for(let i=0;i<=120;i++){const a=i/120*2*Math.PI,q=a>Math.PI?a-2*Math.PI:a,k=1-dent*Math.exp(-q*q/.07);d+=(i?'L':'M')+(330+210*k*Math.cos(a)).toFixed(1)+' '+(160+120*k*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" class="host"/>`};
+  const bact=(x,y,c,o=1)=>`<g transform="translate(${x} ${y})" opacity="${o}"><rect x="-26" y="-13" width="52" height="26" rx="13" class="${c}"/><circle r="6" class="ring-dna"/></g>`;
+  const mito=(x,y,s=1,o=1)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><rect x="-34" y="-17" width="68" height="34" rx="17" class="mito"/><path d="M-24 10 L-18 -10 L-12 10 L-6 -10 L0 10 L6 -10 L12 10 L18 -10 L24 10" class="crista"/></g>`;
+  const chl=(x,y,s=1,o=1)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><ellipse rx="40" ry="20" class="chl"/>${[-20,-4,12].map(dx=>[0,4,8].map(dy=>`<rect x="${dx}" y="${-8+dy}" width="12" height="3" rx="1.5" class="thy"/>`).join('')).join('')}</g>`;
+  const enter=p=>{const x=lp(640,400,sm(p)),dent=p<.82?cl(1-(x-46-330)/210):cl(1-(x-46-330)/210)*(1-sm((p-.82)/.18));return{x,dent:Math.max(0,Math.min(.75,dent)),ves:sm((p-.78)/.2)}};
+  const draw=t=>{
+    const fade=1-sg(t,3.05,3.5);let m='',dent=0,s='';
+    const e1=enter(cl(t)),e2=enter(cl((t-2)/.65));
+    if(t<1)dent=e1.dent;else if(t>2&&t<2.65)dent=e2.dent;
+    m+=host(dent);
+    if(t<.15)m+=t_(330,164,'анаэробная клетка-хозяин');
+    if(t<=1){m+=(e1.ves>0?`<circle cx="${e1.x}" cy="160" r="38" class="vesic" opacity="${e1.ves}"/>`:'')+bact(e1.x,160,'aer');if(t<.5)m+=t_(e1.x,196,'аэробная бактерия')}
+    else{const k=sg(t,1,1.5),sp=sg(t,1.4,2);m+=`<circle cx="400" cy="160" r="38" class="vesic" opacity="${1-k}"/>`;
+      if(k<1)m+=bact(400,160,'aer',1-k);
+      [[250,110,1],[410,205,1],[290,215,.9]].forEach(([x,y,z])=>{m+=mito(lp(400,x,sp),lp(160,y,sp),z,k)});
+      if(t>1.5&&t<2.3)m+=t_(330,62,'бактерии делятся и становятся митохондриями')}
+    if(t>2){const k=sg(t,2.65,3);if(k<1)m+=(e2.ves>0?`<circle cx="${e2.x}" cy="160" r="38" class="vesic" opacity="${e2.ves*(1-k)}"/>`:'')+bact(e2.x,160,'cyan',1-k);if(k>0)m+=chl(lp(400,370,k),lp(160,140,k),1.1,k);
+      if(t<2.4)m+=t_(e2.x,196,'цианобактерия');if(t>2.85)m+=t_(370,178,'хлоропласт')}
+    if(fade>0)s+=`<g opacity="${fade.toFixed(2)}">${m}</g>`;
+    if(t>3.2){const k=sg(t,3.2,3.8);s+=mito(lp(250,200,k),lp(110,120,k),lp(1,2.1,k),k)+chl(lp(370,500,k),lp(140,120,k),lp(1.1,1.9,k),k)+`<g opacity="${sg(t,3.6,4)}">${t_(200,190,'митохондрия')}${t_(500,190,'хлоропласт')}<circle cx="180" cy="112" r="7" class="ring-dna"/><circle cx="520" cy="118" r="7" class="ring-dna"/>${t_(360,248,'кольцевая ДНК, рибосомы 70S, двойная мембрана')}</g>`}
+    return s};
+  const cfg={title:'Симбиогенез',vb:'0 0 720 290',draw,dur:2800,legend:[['#e0731b','митохондрия'],['#2f8a57','хлоропласт / цианобактерия'],['#3d7fd6','кольцевая ДНК']],steps:[
+   ['Клетка-хозяин','По теории симбиогенеза, крупная анаэробная клетка питалась, поглощая других. Рядом жили аэробные бактерии, которые получали много энергии с помощью кислорода.'],
+   ['Поглощение','Клетка захватила бактерию фагоцитозом, но не переварила. Бактерия осталась жить внутри пузырька.'],
+   ['Митохондрии','Бактерия получила укрытие и пищу, хозяин — энергию АТФ. Внутренняя мембрана — от бактерии, внешняя — от пузырька.'],
+   ['Хлоропласты','Часть клеток с митохондриями поглотила цианобактерию. Она стала хлоропластом. Так появились водоросли и растения.'],
+   ['Доказательства','Двойная мембрана, своя кольцевая ДНК, рибосомы 70S, деление надвое. Идею для хлоропластов предложил К. С. Мережковский, теорию развила Линн Маргулис.']]};
+  const hands=main=>{
+    let mt=0,ch=0;
+    const draw=msg=>{
+      main.innerHTML=`<p class="muted tr-lead">Перетащите бактерию в клетку (или нажмите на неё) и посмотрите, какая клетка получится.</p><div class="scn-wrap"><svg class="scn" viewBox="0 0 720 300" role="img" aria-label="Клетка и бактерии">${host(0)}${mt?mito(240,120)+mito(300,215,.9)+mito(400,110,.9):''}${ch?chl(400,180)+chl(290,160,.85):''}
+        <g class="drag" data-d="aer" tabindex="0" role="button" aria-label="Аэробная бактерия">${mt?'':`<rect x="560" y="46" width="140" height="70" fill="transparent"/>${bact(630,70,'aer')}${t_(630,106,'аэробная бактерия')}`}</g><g class="drag" data-d="cyan" tabindex="0" role="button" aria-label="Цианобактерия">${ch?'':`<rect x="560" y="156" width="140" height="70" fill="transparent"/>${bact(630,180,'cyan')}${t_(630,216,'цианобактерия')}`}</g></svg></div>
+        <div class="tr-card"><h3>${ch?'Растительная клетка':mt?'Клетка животного или гриба':'Анаэробная клетка-предок'}</h3><p aria-live="polite">${msg||'Пока клетка получает мало энергии: у неё нет митохондрий.'}</p><div class="row"><button class="btn ghost" type="button" data-re>Начать заново</button></div></div>`;
+      const svg=main.querySelector('svg');
+      main.querySelectorAll('.drag').forEach(g=>{const k=g.dataset.d,y0=k==='aer'?70:180;let moved=0;
+        const take=()=>{if(k==='aer'&&!mt){mt=1;draw('Бактерия не переварилась и стала митохондрией. Теперь клетка дышит кислородом. Попробуйте добавить цианобактерию.')}
+          else if(k==='cyan'&&!mt)draw('По теории сначала появились митохондрии: они есть почти у всех эукариот. Добавьте аэробную бактерию.');
+          else if(k==='cyan'&&!ch){ch=1;draw('Цианобактерия стала хлоропластом: клетка может фотосинтезировать, а митохондрии у неё остались.')}};
+        dragSVG(svg,g,(x,y)=>{moved=1;g.setAttribute('transform',`translate(${x-630} ${y-y0})`)},(x,y)=>{const inside=((x-330)/210)**2+((y-160)/120)**2<1;if(inside||!moved)take();else g.removeAttribute('transform');moved=0});
+        g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();take()}}});
+      main.querySelector('[data-re]').onclick=()=>hands(main)};
+    draw()};
+  const YN=['Доказательство','Не доказательство'];
+  frame(P,[['Анимация',flowTab(cfg)],['Создай клетку',hands],['Найди доказательства',main=>choose(main,'Что подтверждает теорию симбиогенеза?',[
+    ['У митохондрий кольцевая ДНК',YN,0,'Как у бактерий.'],['Рибосомы хлоропластов — 70S',YN,0,'Такие же, как у прокариот.'],['У растений есть вакуоль',YN,1,'Вакуоль с бактериями не связана.'],['Митохондрии делятся надвое',YN,0,'Новые митохондрии образуются только делением старых.'],['В клетке есть ядро',YN,1,'Ядро не доказывает происхождение митохондрий.'],['У хлоропластов двойная мембрана',YN,0,'Внутренняя — от бактерии, внешняя — от пузырька.']],'Вы отличаете доказательства от посторонних фактов.')],['Проверь себя',main=>miniQuiz(main,[
+    {q:'Из каких организмов, по теории симбиогенеза, произошли митохондрии?',o:['Из аэробных бактерий','Из цианобактерий','Из вирусов','Из ядра'],a:0},
+    {q:'Из кого произошли хлоропласты?',o:['Из аэробных бактерий','Из цианобактерий','Из грибов','Из лизосом'],a:1},
+    {q:'Что НЕ является доказательством симбиогенеза?',o:['Кольцевая ДНК','Рибосомы 70S','Двойная мембрана','Наличие в клетке ядра'],a:3},
+    {q:'Как размножаются митохондрии?',o:['Делением надвое, как бактерии','Мейозом','Образуются из ЭПС','Не размножаются'],a:0}])]],back);
+}
+
+// =============== МИТОЗ И МЕЙОЗ ===============
+function mountDivision(P,back){
+  const M='#e8762c',F='#3d7fd6',LA=50,LB=30;
+  // хроматиды: 0–1 длинная материнская, 2–3 длинная отцовская, 4–5 короткая материнская, 6–7 короткая отцовская
+  const CH=[[LA,M,null],[LA,M,F],[LA,F,M],[LA,F,null],[LB,M],[LB,M],[LB,F],[LB,F]];
+  const rod=([x,y,r],k,cross,o=1)=>{const [len,c,tip]=CH[k],tp=cross&&tip;return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)})" opacity="${o}"><rect x="-3.5" y="${-len/2}" width="7" height="${len}" rx="3.5" fill="${c}"/>${tp?`<rect x="-3.5" y="${len*.12}" width="7" height="${len*.38}" rx="3.5" fill="${tip}"/>`:''}<circle r="3.2" class="cen"/></g>`};
+  const pair=(x,y,r=0)=>{const a=r*Math.PI/180;return[[x-4.5*Math.cos(a),y-4.5*Math.sin(a),r],[x+4.5*Math.cos(a),y+4.5*Math.sin(a),r]]};
+  const four=(...p)=>p.flatMap(q=>pair(...q));
+  const C1=(x,y,rx,ry)=>[[x,y,rx,ry],[x,y,rx,ry],[x,y,rx,ry],[x,y,rx,ry]],C2=(a,b)=>[a,a,b,b];
+  const LR=(lx,rx)=>k=>k%2?[rx,150]:[lx,150];
+  const NU=(r,a)=>({r,a});
+  const MIT=[
+    {c:four([228,128],[292,124],[238,182],[284,182]),e:C1(260,150,150,110),n:NU(74,1),s:0,p:LR(150,370),o:.55},
+    {c:four([228,128,-25],[296,126,30],[232,186,50],[290,186,-40]),e:C1(260,150,150,110),n:NU(82,.35),s:.1,p:LR(150,370),o:1},
+    {c:four([260,76],[260,136],[260,183],[260,221]),e:C1(260,150,150,110),n:NU(86,0),s:1,p:LR(125,395),o:1},
+    {c:[[160,76,0],[360,76,0],[160,136,0],[360,136,0],[160,183,0],[360,183,0],[160,221,0],[360,221,0]],e:C1(260,150,178,102),n:NU(58,0),s:1,p:LR(95,425),o:1},
+    {c:[[124,138,0],[344,138,0],[142,142,0],[362,142,0],[164,160,0],[384,160,0],[180,160,0],[400,160,0]],e:C2([150,150,100,95],[370,150,100,95]),n:NU(58,1),s:0,p:LR(60,460),o:1}];
+  const P1=k=>[0,1,6,7].includes(k)?[95,150]:[425,150],P1b=k=>[0,1,6,7].includes(k)?[125,150]:[395,150];
+  const P2=k=>{const L=[0,1,6,7].includes(k);return k%2?[L?230:450,150]:[L?70:290,150]};
+  const mei2=(dx)=>{const o=[];[[0,150,105],[1,150,105],[2,370,105],[3,370,105],[4,370,185],[5,370,185],[6,150,185],[7,150,185]].forEach(([k,x,y])=>{o[k]=[x+(k%2?dx:-dx),y,0]});return o};
+  const MEI=[
+    {c:four([228,128],[292,128],[238,184],[290,184]),e:C1(260,150,150,110),n:NU(82,1),s:0,p:P1b,o:.55,x:0},
+    {c:four([238,128],[254,128],[290,184],[306,184]),e:C1(260,150,150,110),n:NU(84,.4),s:0,p:P1b,o:1},
+    {c:four([244,98],[276,98],[276,190],[244,190]),e:C1(260,150,150,110),n:NU(84,0),s:1,p:P1b,o:1},
+    {c:four([160,98],[360,98],[360,190],[160,190]),e:C1(260,150,178,102),n:NU(58,0),s:1,p:P1,o:1},
+    {c:four([134,135],[354,135],[390,165],[170,165]),e:C2([150,150,100,95],[370,150,100,95]),n:NU(58,.6),s:0,p:P1,o:1},
+    {c:mei2(4.5),e:C2([150,150,100,95],[370,150,100,95]),n:NU(58,0),s:1,p:P2,o:1},
+    {c:mei2(55),e:C2([150,150,110,92],[370,150,110,92]),n:NU(40,0),s:1,p:P2,o:1},
+    {c:[[56,145,0],[180,145,0],[316,145,0],[440,145,0],[342,155,0],[466,155,0],[82,155,0],[206,155,0]],e:[[68,150,56,62],[192,150,56,62],[328,150,56,62],[452,150,56,62]],n:NU(36,1),s:0,p:P2,o:1}];
+  const drawer=FR=>t=>{const i=Math.min(FR.length-2,Math.floor(t)),k=sm(t-i),A=FR[i],Z=FR[i+1],mix=(a,b)=>a.map((v,j)=>lp(v,b[j],k));
+    const E=A.e.map((e,j)=>mix(e,Z.e[j])),c=A.c.map((q,j)=>mix(q,Z.c[j])),na=lp(A.n.a,Z.n.a,k),nr=lp(A.n.r,Z.n.r,k),so=lp(A.s,Z.s,k),o=lp(A.o,Z.o,k);
+    const ell=(q,x)=>q.map(([a,b,r,h])=>`<ellipse cx="${a}" cy="${b}" rx="${r}" ry="${h}" ${x}/>`).join('');
+    let s=ell(E,'class="dc-o"')+ell(E,'class="dc-i"');
+    if(na>.02)s+=E.filter((e,j)=>E.findIndex(q=>Math.abs(q[0]-e[0])<1)===j).map(e=>`<circle cx="${e[0]}" cy="${e[1]}" r="${nr}" class="dnuc" opacity="${na}"/>`).join('');
+    if(so>.02)s+=`<g opacity="${so}">${c.map((q,j)=>{const [x,y]=mix(A.p(j),Z.p(j));return `<line x1="${x}" y1="${y}" x2="${q[0]}" y2="${q[1]}" class="spin"/><circle cx="${x}" cy="${y}" r="4" class="pole"/>`}).join('')}</g>`;
+    const cross=A.x!==0||k>.6;
+    return s+c.map((q,j)=>rod(q,j,FR===MEI&&cross,o)).join('')};
+  const TM=[['Интерфаза','Клетка растёт, ДНК удваивается: каждая хромосома теперь из двух сестринских хроматид.','2n4c'],['Профаза','Хромосомы спирализуются, ядерная оболочка распадается, формируется веретено деления.','2n4c'],['Метафаза','Хромосомы выстраиваются по экватору. Нити веретена прикреплены к центромерам.','2n4c'],['Анафаза','Центромеры делятся, сестринские хроматиды расходятся к полюсам и становятся самостоятельными хромосомами.','4n4c'],['Телофаза','Образуются ядра, цитоплазма делится. Две клетки с тем же набором, что у материнской.','2n2c']];
+  const TE=[['Интерфаза','Перед мейозом ДНК удваивается.','2n4c'],['Профаза I','Гомологичные хромосомы сближаются (конъюгация) и обмениваются участками — кроссинговер. Отсюда двухцветные хроматиды.','2n4c'],['Метафаза I','Пары гомологов (биваленты) стоят по экватору. Как они повернутся — случайно.','2n4c'],['Анафаза I','К полюсам расходятся целые гомологичные хромосомы из двух хроматид.','2n4c'],['Телофаза I','Две клетки с гаплоидным набором, хромосомы двухроматидные. Перед вторым делением ДНК не удваивается.','n2c'],['Метафаза II','В обеих клетках хромосомы стоят по экватору.','n2c'],['Анафаза II','Сестринские хроматиды расходятся к полюсам. В каждой клетке временно 2n2c.','2n2c'],['Телофаза II','Четыре гаплоидные клетки. Из-за кроссинговера и случайного расхождения все они разные.','nc']];
+  const seg=(m,a)=>`<div class="seg" role="group" aria-label="Тип деления"><button type="button" data-d="mit" aria-pressed="${m==='mit'}">${a[0]}</button><button type="button" data-d="mei" aria-pressed="${m==='mei'}">${a[1]}</button></div>`;
+  const note=`Клетка с 2n = 4. <span style="color:${M};font-weight:700">Оранжевые</span> хромосомы — от матери, <span style="color:${F};font-weight:700">синие</span> — от отца.`;
+  const view=main=>{let halt=null;const run=m=>{if(halt)halt();main.innerHTML=seg(m,['Митоз','Мейоз'])+'<div class="tr-main" data-f></div>';
+      halt=flow(main.querySelector('[data-f]'),{title:'Деление клетки',cls:'scn divs',vb:'0 0 520 300',lead:note,eyebrow:m==='mit'?'митоз':'мейоз',draw:drawer(m==='mit'?MIT:MEI),steps:m==='mit'?TM:TE}).halt;
+      main.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>run(b.dataset.d))};run('mit');return()=>halt&&halt()};
+  const hands=main=>{const run=m=>{
+      // 4 хромосомы: ключ, координаты, хроматиды
+      const X=shuffle([[150,90],[360,90],[170,220],[350,215]]).map(([x,y],k)=>({x,y,k}));
+      main.innerHTML=seg(m,['Метафаза митоза','Метафаза I мейоза'])+`<p class="muted tr-lead">${m==='mit'?'Перетащите все хромосомы на экватор — каждую отдельно, одну под другой.':'Соберите пары гомологичных хромосом и поставьте их по обе стороны экватора, друг напротив друга.'}</p>
+        <div class="scn-wrap"><svg class="scn divs" viewBox="0 0 520 300" role="img" aria-label="Клетка с хромосомами"><ellipse cx="260" cy="150" rx="190" ry="135" class="dcell"/><line x1="260" y1="20" x2="260" y2="280" class="eq"/><text x="260" y="14" text-anchor="middle" class="sl">экватор</text><circle cx="82" cy="150" r="5" class="pole"/><circle cx="438" cy="150" r="5" class="pole"/><g data-sp></g>${X.map(q=>`<g class="drag" data-k="${q.k}" tabindex="0" role="button" aria-label="Хромосома ${q.k+1}, двигайте стрелками"><rect x="-24" y="-32" width="48" height="64" fill="transparent"/>${rod([-4.5,0,0],q.k*2,m==='mei')}${rod([4.5,0,0],q.k*2+1,m==='mei')}</g>`).join('')}</svg></div>
+        <div class="tr-card"><p aria-live="polite" data-m>Расставьте хромосомы и нажмите «Проверить».</p><div class="row"><button class="btn" type="button" data-c>Проверить</button><button class="btn ghost" type="button" data-h>Показать ответ</button><button class="btn ghost" type="button" data-re>Заново</button></div></div>`;
+      const svg=main.querySelector('svg'),msg=main.querySelector('[data-m]'),put=q=>{q.x=Math.max(90,Math.min(430,q.x));q.y=Math.max(45,Math.min(255,q.y));main.querySelector(`.drag[data-k="${q.k}"]`).setAttribute('transform',`translate(${q.x} ${q.y})`)};
+      const spin=()=>{main.querySelector('[data-sp]').innerHTML=X.map(q=>(m==='mit'?[82,438]:[q.x<260?82:438]).map(x=>`<line x1="${x}" y1="150" x2="${q.x}" y2="${q.y}" class="spin"/>`).join('')).join('')};
+      X.forEach(q=>{const el=main.querySelector(`.drag[data-k="${q.k}"]`);put(q);dragSVG(svg,el,(x,y)=>{q.x=x;q.y=y;put(q);main.querySelector('[data-sp]').innerHTML=''});
+        el.onkeydown=e=>{const d={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];if(d){e.preventDefault();q.x+=d[0];q.y+=d[1];put(q)}}});
+      const by=k=>X.find(q=>q.k===k);
+      main.querySelector('[data-c]').onclick=()=>{let bad='';
+        if(m==='mit'){if(X.some(q=>Math.abs(q.x-260)>22))bad='Не все хромосомы стоят на экваторе.';else{const ys=X.map(q=>q.y).sort((a,b)=>a-b);if(ys.some((y,i)=>i&&y-ys[i-1]<28))bad='Хромосомы не должны накладываться: в митозе каждая стоит отдельно.'}}
+        else{for(const[a,b]of[[0,1],[2,3]]){const p=by(a),q=by(b);if(Math.abs(p.y-q.y)>32)bad='Гомологи (одинаковой длины, разного цвета) должны стоять парой, на одном уровне.';else if((p.x-260)*(q.x-260)>=0)bad='Гомологи должны стоять по разные стороны экватора.';else if(Math.abs(p.x-260)>60||Math.abs(q.x-260)>60)bad='Придвиньте пары ближе к экватору.'}
+          if(!bad&&Math.abs(by(0).y-by(2).y)<34)bad='Разведите две пары по высоте.'}
+        if(bad)msg.textContent=bad;else{spin();msg.innerHTML=m==='mit'?'<b>Верно!</b> К каждой хромосоме подходят нити от обоих полюсов: разойдутся сестринские хроматиды.':'<b>Верно!</b> К каждой хромосоме подходят нити от одного полюса: разойдутся целые гомологичные хромосомы.'}};
+      main.querySelector('[data-h]').onclick=()=>{const A=m==='mit'?[[260,62],[260,124],[260,182],[260,232]]:[[238,100],[282,100],[238,200],[282,200]];X.forEach(q=>{[q.x,q.y]=A[q.k];put(q)});spin();msg.textContent='Вот правильное расположение. Нажмите «Заново» и попробуйте сами.'};
+      main.querySelector('[data-re]').onclick=()=>run(m);
+      main.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>run(b.dataset.d))};run('mit')};
+  frame(P,[['Анимация',view],['Расставь хромосомы',hands],['Проверь себя',main=>miniQuiz(main,[
+    {q:'Сколько хромосом и молекул ДНК в метафазе митоза клетки человека (2n = 46)?',o:['46 хромосом, 46 ДНК','46 хромосом, 92 ДНК','92 хромосомы, 92 ДНК','23 хромосомы, 46 ДНК'],a:1,e:'2n4c: хромосомы двухроматидные.'},
+    {q:'В какой фазе происходит кроссинговер?',o:['Профаза I','Метафаза I','Анафаза II','Интерфаза'],a:0},
+    {q:'Что расходится к полюсам в анафазе I мейоза?',o:['Сестринские хроматиды','Гомологичные хромосомы','Только центриоли','Ядрышки'],a:1},
+    {q:'Какой набор в клетках после телофазы II?',o:['2n2c','n2c','nc','2n4c'],a:2},
+    {q:'Какой набор в анафазе митоза?',o:['2n4c','4n4c','2n2c','n2c'],a:1},
+    {q:'Почему перед вторым делением мейоза нет удвоения ДНК?',o:['Хромосомы уже двухроматидные','Клетка погибает','ДНК разрушается','Так бывает только у растений'],a:0}])]],back);
 }
 
 // =============== ТРАНСПОРТ ЧЕРЕЗ МЕМБРАНУ ===============
@@ -2353,18 +2721,27 @@ function mountMembrane(P,back){
    diff:()=>bil+dots(26,40,120,'o2',3)+dots(5,200,270,'o2',7)+[120,260,400,540].map((x,i)=>mv(x,100,140,'o2',i*.7)).join(''),
    facil:()=>bil+`<rect x="286" y="128" width="16" height="64" rx="6" class="prot"/><rect x="318" y="128" width="16" height="64" rx="6" class="prot"/><text x="310" y="214" text-anchor="middle" class="sl">канал</text><rect x="470" y="124" width="60" height="72" rx="22" class="prot"/><text x="500" y="214" text-anchor="middle" class="sl">переносчик</text>`+dots(20,40,118,'glu',5)+dots(4,205,270,'glu',11)+[0,1,2].map(i=>mv(310,96,148,'glu',i*1.1)).join('')+[0,1].map(i=>mv(500,96,148,'glu',.5+i*1.6)).join(''),
    active:()=>bil+`<rect x="320" y="118" width="84" height="84" rx="24" class="pump"/><text x="362" y="164" text-anchor="middle" class="sl" style="fill:#fff">насос</text><text x="430" y="232" class="sl">АТФ → АДФ + Ф</text>`+Array.from({length:12},(_,i)=>`<g><circle cx="${60+i*52}" cy="${60+(i%3)*22}" r="7" class="na"/><text x="${60+i*52}" y="${61+(i%3)*22}" class="ion" text-anchor="middle" dominant-baseline="middle">Na</text></g>`).join('')+Array.from({length:12},(_,i)=>`<g><circle cx="${70+i*52}" cy="${236+(i%3)*20}" r="7" class="k"/><text x="${70+i*52}" y="${237+(i%3)*20}" class="ion" text-anchor="middle" dominant-baseline="middle">K</text></g>`).join('')+[0,1,2].map(i=>mv(342,236,-170,'na',i*.6,'Na')).join('')+[0,1].map(i=>mv(384,80,160,'k',.3+i*.9,'K')).join(''),
-   endo:()=>`<g class="fr f1"><path d="M30 160H690" class="memb"/><circle cx="360" cy="112" r="20" class="big"/></g><g class="fr f2"><path d="M30 160H290C318 160 312 238 360 238C408 238 402 160 430 160H690" class="memb"/><circle cx="360" cy="200" r="20" class="big"/></g><g class="fr f3"><path d="M30 160H690" class="memb"/><circle cx="360" cy="232" r="32" class="ves"/><circle cx="360" cy="232" r="20" class="big"/></g>`,
-   exo:()=>`<g class="fr f1"><path d="M30 160H690" class="memb"/><circle cx="360" cy="236" r="32" class="ves"/><circle cx="360" cy="236" r="18" class="big"/></g><g class="fr f2"><path d="M30 160H300C326 160 318 222 360 222C402 222 394 160 420 160H690" class="memb"/><circle cx="360" cy="176" r="18" class="big"/></g><g class="fr f3"><path d="M30 160H690" class="memb"/><circle cx="360" cy="96" r="18" class="big"/></g>`};
+   endo:()=>cyt(0,1),
+   exo:()=>cyt(0,-1)};
+  // пузырёк: p 0→1, dir 1 — внутрь клетки, −1 — наружу
+  function cyt(p,dir){const q=dir>0?p:1-p,k=sm(q/.55),cut=q>.55,y=lp(100,176,k),vy=lp(188,246,sm((q-.55)/.45));
+    const d=cut?`M30 160H690`:`M30 160H290C${lp(318,326,k)} 160 ${lp(318,306,k)} ${160+64*k} 360 ${160+64*k}C${lp(402,414,k)} ${160+64*k} ${lp(402,394,k)} 160 430 160H690`;
+    return `<path d="${d}" class="memb"/>${cut?`<circle cx="360" cy="${vy}" r="32" class="ves"/>`:''}<circle cx="360" cy="${cut?vy:y}" r="20" class="big"/>`}
   const view=main=>{
-    let m='diff';
+    let m='diff',raf=0;
     main.innerHTML=`<div class="seg" role="group" aria-label="Способ транспорта">${Object.keys(MODES).map(k=>`<button data-t="${k}" aria-pressed="${k===m}">${MODES[k][0]}</button>`).join('')}</div>
       <div class="scn-wrap"><svg class="scn mem" viewBox="0 0 720 300" role="img" aria-label="Транспорт через мембрану"><text x="20" y="24" class="sl">снаружи клетки</text><text x="20" y="292" class="sl">цитоплазма</text><g id="sc"></g></svg></div>
       <div class="tr-card wide"><div class="tr-info" aria-live="polite"></div></div>`;
     const upd=()=>{main.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===m));const g=main.querySelector('#sc');g.innerHTML=SC[m]();g.classList.remove('fade');void g.getBBox();g.classList.add('fade');
+      cancelAnimationFrame(raf);if(m==='endo'||m==='exo'){const dir=m==='endo'?1:-1,t0=performance.now(),fr=now=>{if(!g.isConnected)return;const x=((now-t0)/4600)%1,p=RM?.5:cl((x-.08)/.8);g.innerHTML=cyt(p,dir);if(!RM)raf=requestAnimationFrame(fr)};raf=requestAnimationFrame(fr)}
       const M=MODES[m];main.querySelector('.tr-info').innerHTML=`<h3>${M[0]}</h3><div class="chips">${M[2].map(c=>`<span class="chip" style="--c:${c.includes('не нужна')||c.includes('По градиенту')?'var(--leaf)':'var(--orange)'}">${c}</span>`).join('')}</div><p>${M[1]}</p>`};
     main.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{m=b.dataset.t;upd()});upd();
+    return()=>cancelAnimationFrame(raf);
   };
-  frame(P,[['Анимация',view],['Проверь себя',main=>miniQuiz(main,[
+  const NMS=['Простая диффузия','Облегчённая диффузия','Активный транспорт','Эндоцитоз','Экзоцитоз'];
+  const deliver=main=>choose(main,'Доставьте вещество: выберите способ транспорта.',[
+    ['Кислород входит в клетку мышцы',NMS,0,MODES.diff[1]],['Глюкоза входит в эритроцит по градиенту концентрации',NMS,1,MODES.facil[1]],['Na⁺ выводится из нейрона против градиента',NMS,2,MODES.active[1]],['Лейкоцит захватывает бактерию',NMS,3,MODES.endo[1]],['Клетка поджелудочной железы выделяет инсулин',NMS,4,MODES.exo[1]],['Углекислый газ выходит из клетки',NMS,0,MODES.diff[1]],['K⁺ закачивается в клетку против градиента',NMS,2,MODES.active[1]]],'Вы различаете все способы транспорта.');
+  frame(P,[['Анимация',view],['Доставь вещество',deliver],['Проверь себя',main=>miniQuiz(main,[
     {q:'Какой транспорт идёт против градиента концентрации?',o:['Простая диффузия','Облегчённая диффузия','Активный транспорт','Осмос'],a:2},
     {q:'Сколько ионов переносит натрий-калиевый насос за цикл?',o:['3 Na⁺ наружу и 2 K⁺ внутрь','2 Na⁺ внутрь и 3 K⁺ наружу','По одному иону','1 Na⁺ и 1 K⁺'],a:0},
     {q:'Как кислород попадает в клетку?',o:['Через липидный слой путём диффузии','Только через насос','Фагоцитозом','Экзоцитозом'],a:0},
@@ -2372,79 +2749,34 @@ function mountMembrane(P,back){
     {q:'Чем облегчённая диффузия отличается от простой?',o:['Нужна АТФ','Идёт против градиента','Идёт через белки-каналы и переносчики','Идёт только у растений'],a:2}])]],back);
 }
 
-// =============== СТРОЕНИЕ ГЕНА И СПЛАЙСИНГ ===============
-function mountGene(P,back){
-  const R=[['промотор',70,'pr'],['экзон 1',90,'ex'],['интрон',70,'in'],['экзон 2',90,'ex'],['интрон',70,'in'],['экзон 3',90,'ex'],['терминатор',60,'pr']];
-  let x=60;const POS=R.map(([t,w,c])=>{const p={t,w,c,x};x+=w;return p});
-  const bar=(y,items,lab=true)=>items.map(p=>`<rect x="${p.x}" y="${y}" width="${p.w}" height="30" class="g-${p.c}"/>${lab?`<text x="${p.x+p.w/2}" y="${y+48}" text-anchor="middle" class="sl">${p.t}</text>`:''}`).join('');
-  const rna=POS.slice(1,6),ex=rna.filter(p=>p.c==='ex');
-  const cap=(x,y)=>`<circle cx="${x-12}" cy="${y+15}" r="10" class="cap"/><text x="${x-12}" y="${y+16}" text-anchor="middle" dominant-baseline="middle" class="ion">кэп</text>`;
-  const pa=(x,y)=>`<text x="${x+6}" y="${y+20}" class="polya">ААААА</text>`;
-  const arrow=(x1,y1,x2,y2,t)=>`<path d="M${x1} ${y1}L${x2} ${y2}" class="arr" marker-end="url(#ar)"/><text x="${x2+10}" y="${(y1+y2)/2+4}" class="sl">${t}</text>`;
-  const defs='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs>';
-  const mat=(y,x0)=>{let x=x0;return ex.map(p=>{const s=`<rect x="${x}" y="${y}" width="${p.w}" height="30" class="g-ex"/><text x="${x+p.w/2}" y="${y+20}" text-anchor="middle" class="ion">${p.t}</text>`;x+=p.w;return s}).join('')};
-  const steps=[
-   ['Ген эукариот','Ген начинается с промотора — к нему присоединяется РНК-полимераза. Кодирующая часть разбита: экзоны несут информацию о белке, интроны — вставки, которые потом вырежут.',()=>defs+`<text x="60" y="40" class="sl">ДНК</text>`+bar(50,POS)],
-   ['Транскрипция','РНК-полимераза переписывает ген целиком, вместе с интронами. Получается незрелая про-иРНК.',()=>defs+bar(30,POS,false)+arrow(380,66,380,108,'транскрипция')+`<text x="130" y="142" class="sl">про-иРНК</text>`+bar(150,rna)],
-   ['Процессинг','На 5′-конец про-иРНК добавляется кэп, на 3′-конец — поли(А)-хвост. Они защищают иРНК от разрушения и помогают рибосоме её узнать.',()=>defs+`<text x="130" y="122" class="sl">про-иРНК</text>`+bar(130,rna)+cap(rna[0].x,130)+pa(rna[4].x+rna[4].w,130)],
-   ['Сплайсинг','Интроны вырезаются петлями, экзоны сшиваются друг с другом. Это делает комплекс сплайсосома.',()=>defs+rna.map(p=>p.c==='in'?`<path d="M${p.x} 150 C${p.x} 60 ${p.x+p.w} 60 ${p.x+p.w} 150" class="loop"/><text x="${p.x+p.w/2}" y="80" text-anchor="middle" class="sl">интрон</text>`:`<rect x="${p.x}" y="150" width="${p.w}" height="30" class="g-ex"/><text x="${p.x+p.w/2}" y="170" text-anchor="middle" class="ion">${p.t}</text>`).join('')+cap(rna[0].x,150)+pa(rna[4].x+rna[4].w,150)+`<text x="360" y="232" text-anchor="middle" class="sl">сплайсосома вырезает интроны</text>`],
-   ['Зрелая иРНК','Остались только экзоны, кэп и хвост. Зрелая иРНК выходит из ядра в цитоплазму, к рибосомам.',()=>defs+cap(180,110)+mat(110,180)+pa(180+270,110)+arrow(360,160,360,210,'в цитоплазму, к рибосомам')],
-   ['А у прокариот?','У бактерий в генах нет интронов и ядра. иРНК сразу начинает читаться рибосомами, ещё до конца транскрипции.',()=>defs+`<text x="60" y="40" class="sl">ДНК бактерии</text><rect x="60" y="50" width="70" height="30" class="g-pr"/><rect x="130" y="50" width="400" height="30" class="g-ex"/><text x="330" y="70" text-anchor="middle" class="ion">ген без интронов</text><path d="M130 130H460" class="mrna"/><text x="60" y="134" class="sl">иРНК</text>`+[200,290,380].map(x=>`<ellipse cx="${x}" cy="122" rx="22" ry="14" class="rib"/>`).join('')+`<text x="300" y="178" text-anchor="middle" class="sl">транскрипция и трансляция идут одновременно</text>`]];
-  mountScenes(P,back,{title:'Строение гена',vb:'0 0 720 250',steps,legend:[['#8a8f98','промотор, терминатор'],['#e0731b','экзоны'],['#b9c3d3','интроны']],quiz:[
-    {q:'Какие участки гена вырезаются при сплайсинге?',o:['Экзоны','Интроны','Промотор','Кэп'],a:1},
-    {q:'Что присоединяет РНК-полимеразу перед транскрипцией?',o:['Терминатор','Промотор','Экзон','Поли(А)-хвост'],a:1},
-    {q:'Где происходит сплайсинг у эукариот?',o:['В ядре','На рибосоме','В митохондрии','В лизосоме'],a:0},
-    {q:'Чем гены бактерий отличаются от генов эукариот?',o:['В них нет интронов','В них нет экзонов','У них нет промотора','Их иРНК не транслируется'],a:0}]});
-}
-
-// =============== СИМБИОГЕНЕЗ ===============
-function mountSymbio(P,back){
-  const host=`<ellipse cx="330" cy="160" rx="210" ry="120" class="host"/>`;
-  const bact=(x,y,cls)=>`<rect x="${x-26}" y="${y-13}" width="52" height="26" rx="13" class="${cls}"/><circle cx="${x}" cy="${y}" r="6" class="ring-dna"/>`;
-  const mito=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-34" y="-17" width="68" height="34" rx="17" class="mito"/><path d="M-24 10 L-18 -10 L-12 10 L-6 -10 L0 10 L6 -10 L12 10 L18 -10 L24 10" class="crista"/></g>`;
-  const chl=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="40" ry="20" class="chl"/>${[-20,-4,12].map(dx=>[0,4,8].map(dy=>`<rect x="${dx}" y="${-8+dy}" width="12" height="3" rx="1.5" class="thy"/>`).join('')).join('')}</g>`;
-  const t=(x,y,s,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="sl">${s}</text>`;
-  const steps=[
-   ['Клетка-хозяин','Около 2 млрд лет назад крупная анаэробная клетка питалась, поглощая других. Рядом жили мелкие аэробные бактерии, которые умели получать много энергии с помощью кислорода.',()=>host+t(330,160,'анаэробная клетка-хозяин')+bact(610,60,'aer')+t(610,96,'аэробная бактерия')],
-   ['Поглощение','Клетка захватила бактерию фагоцитозом, но не переварила. Бактерия осталась жить внутри пузырька.',()=>host+`<circle cx="430" cy="120" r="40" class="vesic"/>`+bact(430,120,'aer')+t(430,186,'бактерия в пузырьке')],
-   ['Митохондрии','Бактерия получала укрытие и пищу, хозяин — энергию АТФ. Так она стала митохондрией. Внутренняя мембрана — от бактерии, внешняя — от пузырька.',()=>host+mito(250,110)+mito(410,190)+mito(300,215,.9)+t(330,60,'митохондрии — все эукариоты')],
-   ['Хлоропласты','Позже часть клеток с митохондриями поглотила цианобактерию. Она стала хлоропластом. Так появились водоросли и растения.',()=>host+mito(220,120)+mito(420,210,.9)+bact(620,70,'cyan')+t(620,106,'цианобактерия')+chl(330,180)+t(330,224,'хлоропласт')],
-   ['Доказательства','У митохондрий и хлоропластов двойная мембрана, своя кольцевая ДНК, мелкие рибосомы как у бактерий (70S). Они размножаются делением надвое и сами по размеру с бактерию. Идею для хлоропластов предложил К. С. Мережковский, теорию развила Линн Маргулис.',()=>mito(200,130,2.1)+t(200,200,'митохондрия')+chl(500,130,1.9)+t(500,200,'хлоропласт')+`<circle cx="182" cy="122" r="6" class="ring-dna"/><circle cx="520" cy="128" r="6" class="ring-dna"/>`+t(360,250,'кольцевая ДНК, рибосомы 70S, двойная мембрана')]];
-  mountScenes(P,back,{title:'Симбиогенез',vb:'0 0 720 290',steps,legend:[['#e0731b','митохондрия'],['#2f8a57','хлоропласт / цианобактерия'],['#3d7fd6','кольцевая ДНК']],quiz:[
-    {q:'Из каких организмов, по теории симбиогенеза, произошли митохондрии?',o:['Из аэробных бактерий','Из цианобактерий','Из вирусов','Из ядра'],a:0},
-    {q:'Из кого произошли хлоропласты?',o:['Из аэробных бактерий','Из цианобактерий','Из грибов','Из лизосом'],a:1},
-    {q:'Что НЕ является доказательством симбиогенеза?',o:['Кольцевая ДНК','Рибосомы 70S','Двойная мембрана','Наличие в клетке ядра'],a:3},
-    {q:'Как размножаются митохондрии?',o:['Делением надвое, как бактерии','Мейозом','Образуются из ЭПС','Не размножаются'],a:0}]});
-}
-
 // =============== регистрация ===============
 window.TRAINERS={
-  'tr-protein':{title:'Биосинтез белка',back:'trg-general',mount:mountProtein},
-  'tr-osmos':{title:'Клетка в растворах: осмос',back:'trg-general',mount:mountOsmos},
-  'tr-replication':{title:'Репликация ДНК',back:'trg-general',mount:mountReplication},
-  'tr-membrane':{title:'Транспорт через мембрану',back:'trg-general',mount:mountMembrane},
-  'tr-gene':{title:'Строение гена и сплайсинг',back:'trg-general',mount:mountGene},
-  'tr-symbio':{title:'Симбиогенез',back:'trg-general',mount:mountSymbio},
-  'tr-division':{title:'Митоз и мейоз',back:'trg-genetics',mount:mountDivision},
-  'tr-punnett':{title:'Решётка Пеннета',back:'trg-genetics',mount:mountPunnett}};
-Object.entries(CYCLES).forEach(([k,C])=>{window.TRAINERS[k]={title:C.title,back:C.kind==='plant'?'trg-plants':'trg-parasites',mount:(P,b)=>mountCycle(P,C,b)}});
-MENUS.subject.items.push(['trainers','Анимации','Тренажёры','Клетка, генетика, циклы растений и паразитов']);
-MENUS.trainers={title:'Тренажёры',back:'subject',items:[
-  ['trg-general','6 тренажёров','Общая биология','Репликация, биосинтез белка, мембрана, ген, симбиогенез, осмос'],
-  ['trg-genetics','2 тренажёра','Генетика','Митоз и мейоз, решётка Пеннета'],
-  ['trg-plants','4 цикла','Циклы растений','Мох, папоротник, сосна, цветковое'],
-  ['trg-parasites','4 цикла','Циклы паразитов','Сосальщик, бычий цепень, плазмодий, аскарида']]};
-MENUS['trg-general']={title:'Тренажёры · общая биология',back:'trainers',items:[
-  ['tr-replication','Анимация + тест','Репликация ДНК','Вилка, праймеры, фрагменты Оказаки, теломеры'],
-  ['tr-protein','Анимация + тест','Биосинтез белка','Транскрипция и трансляция по шагам'],
-  ['tr-gene','Анимация + тест','Строение гена','Экзоны, интроны, процессинг, сплайсинг'],
-  ['tr-membrane','Интерактив + тест','Транспорт через мембрану','Диффузия, насос, эндо- и экзоцитоз'],
-  ['tr-symbio','Анимация + тест','Симбиогенез','Происхождение митохондрий и хлоропластов'],
-  ['tr-osmos','Интерактив + тест','Клетка в растворах','Осмос, гемолиз, плазмолиз, тургор']]};
-MENUS['trg-genetics']={title:'Тренажёры · генетика',back:'trainers',items:[['tr-division','Анимация + тест','Митоз и мейоз','Фазы, набор хромосом n и c, кроссинговер'],['tr-punnett','Интерактив + задачи','Решётка Пеннета','Моно- и дигибридное скрещивание']]};
-MENUS['trg-plants']={title:'Тренажёры · циклы растений',back:'trainers',items:['tr-moss','tr-fern','tr-pine','tr-flower'].map(k=>[k,CYCLES[k].st.length+' стадий',CYCLES[k].title.replace('Цикл ',''),'Анимация, сборка цикла, вопросы'])};
-MENUS['trg-parasites']={title:'Тренажёры · циклы паразитов',back:'trainers',items:['tr-fluke','tr-taenia','tr-plasmodium','tr-ascaris'].map(k=>[k,CYCLES[k].st.length+' стадий',CYCLES[k].title.replace('Цикл ',''),'Хозяева, стадии, заражение'])};
-window.openTrainer=k=>{const T=window.TRAINERS[k],P=openModal(T.title);T.mount(P,()=>go(T.back))};
+  'tr-protein':{title:'Биосинтез белка',back:'close',mount:mountProtein},
+  'tr-osmos':{title:'Клетка в растворах: осмос',back:'close',mount:mountOsmos},
+  'tr-replication':{title:'Репликация ДНК',back:'close',mount:mountReplication},
+  'tr-membrane':{title:'Транспорт через мембрану',back:'close',mount:mountMembrane},
+  'tr-gene':{title:'Строение гена и сплайсинг',back:'close',mount:mountGene},
+  'tr-symbio':{title:'Симбиогенез',back:'close',mount:mountSymbio},
+  'tr-division':{title:'Митоз и мейоз',back:'close',mount:mountDivision},
+  'tr-punnett':{title:'Решётка Пеннета',back:'close',mount:mountPunnett}};
+Object.entries(CYCLES).forEach(([k,C])=>{window.TRAINERS[k]={title:C.title,back:'close',mount:(P,b)=>mountCycle(P,C,b)}});
+const TRG=[
+  ['Общая биология',[
+    ['tr-replication','Управляй ферментами','Репликация ДНК','Вилка, праймеры, фрагменты Оказаки, теломеры'],
+    ['tr-protein','Впиши свои А, Т, Г, Ц','Биосинтез белка','Собери свой ген, иРНК и пептид'],
+    ['tr-gene','Вырежи интроны','Строение гена','Экзоны, интроны, процессинг, сплайсинг'],
+    ['tr-membrane','Доставь вещество','Транспорт через мембрану','Диффузия, насос, эндо- и экзоцитоз'],
+    ['tr-symbio','Создай клетку','Симбиогенез','Происхождение митохондрий и хлоропластов'],
+    ['tr-osmos','Меняй концентрацию','Клетка в растворах','Осмос, гемолиз, плазмолиз, тургор']]],
+  ['Генетика',[['tr-division','Расставь хромосомы','Митоз и мейоз','Фазы, набор хромосом n и c, кроссинговер'],['tr-punnett','Скрещивай сам','Решётка Пеннета','Моно- и дигибридное скрещивание']]],
+  ['Циклы растений',['tr-moss','tr-fern','tr-pine','tr-flower'].map(k=>[k,'Собери цикл',CYCLES[k].title.replace('Цикл ',''),CYCLES[k].st.length+' стадий и вопросы'])],
+  ['Циклы паразитов',['tr-fluke','tr-taenia','tr-plasmodium','tr-ascaris'].map(k=>[k,'Собери цикл',CYCLES[k].title.replace('Цикл ',''),'Хозяева, стадии, заражение'])]];
+const TP=document.getElementById('panel-trainers');let trTab=0;
+function trainersHome(){TP.innerHTML=`<div class="tabs" role="tablist" aria-label="Разделы">${TRG.map((g,i)=>`<button class="tab" type="button" role="tab" data-s="${i}" aria-selected="${i===trTab}">${g[0]}</button>`).join('')}</div><div class="who">${TRG[trTab][1].map(([k,tag,h,d])=>`<button class="choice" data-t="${k}"><span class="k">${tag}</span><h3>${h}</h3><span class="muted">${d}</span></button>`).join('')}</div>`;
+  TP.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{trTab=+b.dataset.s;trainersHome()});
+  TP.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t))}
+trainersHome();
+window.openTrainer=k=>{const T=window.TRAINERS[k],P=openModal(T.title,'Закрыть ✕',false,k);T.mount(P,()=>go(T.back))};
 })();
 
 </script>
