@@ -615,7 +615,7 @@ input,textarea{cursor:text}
 
 /* ---------- похвала, прогрев, поделиться ---------- */
 .tm-share{margin-left:auto;background:var(--orange-soft);border-color:var(--orange)}
-.who.three{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.who.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
 .choice .best{color:var(--leaf)}
 .pface{flex:none;width:84px;height:84px;border-radius:50%;background:var(--orange-soft);border:3px solid var(--orange);overflow:hidden;display:block}
 .pface img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1397,9 +1397,10 @@ if(location.hash==='#privacy')setTimeout(openPolicy,0);
 addEventListener('hashchange',()=>{if(location.hash==='#privacy')openPolicy()});
 document.getElementById('tm-close').onclick=closeModal;
 DLG.addEventListener('click',e=>{if(e.target===DLG)closeModal();const a=e.target.closest('a[href^="#"]');if(a)closeModal()});
-const go=k=>{closeModal();k==='close'?0:k==='home'?home():['t1','t2','t3'].includes(k)?runDoc(k):k==='topics'?topicsHome():MENUS[k]?menu(k):window.TRAINERS&&TRAINERS[k]?openTrainer(k):run(k)};
+const go=k=>{closeModal();k==='close'?0:k==='home'?home():['t1','t2','t3'].includes(k)?runDoc(k):k==='topics'?topicsHome():k==='parents'?parentsHome():MENUS[k]?menu(k):window.TRAINERS&&TRAINERS[k]?openTrainer(k):run(k)};
 const bestOf=title=>{const r=getResults().filter(x=>x.test===title&&x.max);return r.length?r.reduce((a,b)=>b.score/b.max>a.score/a.max?b:a):null};
 const bestHTML=title=>{const b=bestOf(title);return b?`<span class="tmeta best">Лучший результат: ${b.score} из ${b.max}</span>`:''};
+function parentsHome(){P.innerHTML=`<div style="display:grid;gap:1.2rem"><button class="back" id="bk" style="justify-self:start">← Ко всем тестам</button><h3 class="colh" style="margin:0">Тесты для родителей</h3><div class="who">${['t1','t2'].map(cardHTML).join('')}</div></div>`;bindChoices()}
 function bindChoices(){P.querySelectorAll('.choice').forEach(b=>b.onclick=()=>go(b.dataset.t));const bk=P.querySelector('#bk');if(bk)bk.onclick=()=>go('home')}
 function menu(key){
   const M=MENUS[key];
@@ -1785,11 +1786,12 @@ const CARDS={
   t2:{k:'Я родитель',h:'Какой формат подготовки подойдёт?',m:'⏱ 3 минуты · 8 вопросов',d:'Подберём формат по характеру ребёнка: какой даст результат, а за какой нет смысла платить'},
   t3:{k:'Тест 1',h:'Тест по профориентации',m:'⏱ 3 минуты · 11 вопросов',d:'Какая специальность тебе подходит'},
   topics:{k:'Тест 2',h:'Тематические тесты',m:'⏱ 5 минут · 8 вопросов в теме',d:'25 тем по всей биологии с пояснением к каждому ответу'},
-  mocks:{k:'Тест 3',h:'Пробники ОГЭ и ЕГЭ',m:'⏱ от 20 минут · по 3 варианта',d:'Балл за первую часть и темы с ошибками'}
+  mocks:{k:'Тест 3',h:'Пробники ОГЭ и ЕГЭ',m:'⏱ от 20 минут · по 3 варианта',d:'Балл за первую часть и темы с ошибками'},
+  parents:{k:'Я родитель',h:'Тесты для родителей',m:'⏱ 2 теста по 3 минуты',d:'Успеет ли ребёнок подготовиться и какой формат ему подойдёт'}
 };
 const cardHTML=k=>{const c=CARDS[k];return `<button class="choice" data-t="${k}"><span class="k">${c.k}</span><h3>${c.h}</h3><span class="tmeta">${c.m}</span><span class="muted">${c.d}</span></button>`};
 function home(){
-  P.innerHTML=`<div class="who three">${['t3','topics','mocks'].map(cardHTML).join('')}</div>`;
+  P.innerHTML=`<div class="who three">${['t3','topics','mocks','parents'].map(cardHTML).join('')}</div>`;
   P.querySelectorAll('.choice').forEach(b=>b.onclick=()=>go(b.dataset.t));
 }
 home();
