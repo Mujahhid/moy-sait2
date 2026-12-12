@@ -10,21 +10,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap">
 <style>
-/* Страница оплаты: одна карточка по центру в стиле сайта (тетрадь в клетку, оранжевый акцент) */
+/* Страница оплаты: одна карточка по центру в стиле сайта (тёплый фон, оранжевый акцент) */
 :root{
-  --bg:#fbfaf7;--grid:rgba(60,45,30,.06);--surface:#fff;--ink:#2b2119;--muted:#6f6257;--line:#e7e0d6;
+  --bg:#fbfaf7;--glow1:rgba(240,127,30,.13);--glow2:rgba(196,96,40,.09);--surface:#fff;--ink:#2b2119;--muted:#6f6257;--line:#e7e0d6;
   --orange:#f07f1e;--orange-ink:#b4560a;--orange-soft:#fde9d6;--leaf:#2f8a57;--leaf-soft:#dff1e6;--danger:#c4472f;
   --display:"Unbounded",system-ui,sans-serif;--body:"Manrope",system-ui,-apple-system,sans-serif;color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#181411;--grid:rgba(255,230,200,.045);--surface:#221c17;--ink:#f3ebe2;--muted:#b3a597;--line:#3a3029;
+  --bg:#181411;--glow1:rgba(128,62,30,.34);--glow2:rgba(104,66,36,.22);--surface:#221c17;--ink:#f3ebe2;--muted:#b3a597;--line:#3a3029;
   --orange:#ff9a3d;--orange-ink:#ffb36b;--orange-soft:#3b2716;--leaf:#5cc489;--leaf-soft:#1c3326;--danger:#ff8a72;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#181411;--grid:rgba(255,230,200,.045);--surface:#221c17;--ink:#f3ebe2;--muted:#b3a597;--line:#3a3029;
+:root[data-theme="dark"]{--bg:#181411;--glow1:rgba(128,62,30,.34);--glow2:rgba(104,66,36,.22);--surface:#221c17;--ink:#f3ebe2;--muted:#b3a597;--line:#3a3029;
   --orange:#ff9a3d;--orange-ink:#ffb36b;--orange-soft:#3b2716;--leaf:#5cc489;--leaf-soft:#1c3326;--danger:#ff8a72;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 45% 60% at 100% 68%,var(--glow1),transparent 100%),radial-gradient(ellipse 62% 85% at 92% 42%,var(--glow2),transparent 100%)}
 body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;
   padding:max(24px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .card{width:100%;max-width:460px;background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:28px 26px;display:grid;gap:14px;box-shadow:0 24px 60px -36px rgba(43,33,25,.45)}
 .brand{display:flex;align-items:center;gap:10px;font:700 .95rem var(--display);text-decoration:none;color:inherit}

@@ -167,7 +167,7 @@ function applyTrack(d) {
     const t = cleanTest(d.test);
     if (!t) return { code: 400, body: { error: 'invalid_test' } };
     rec.tests.push(t); if (rec.tests.length > 50) rec.tests.shift();
-    pushEvent(rec, 'test_done'); advance = 'test_done';
+    pushEvent(rec, 'test_done', /^Тренажёр/.test(t.test || '') ? { trainer: true } : null); advance = 'test_done';
   } else if (d.event === 'claimed') {
     const c = d.contact, teacher = PRICES[d.teacher] ? d.teacher : 'Ислам';
     const amount = Number(d.payment && d.payment.amount);
@@ -250,8 +250,8 @@ async function yk(method, apiPath, body, idemKey) {
   return j;
 }
 const okPays = (rec, purpose) => (rec.payments || []).filter((p) => p.status === 'succeeded' && (!purpose || p.purpose === purpose));
-function discountUntil(rec) {
-  const t = ((rec && rec.events) || []).filter((e) => e.type === 'test_done').map((e) => Date.parse(e.at)).filter(Number.isFinite);
+function discountUntil(rec) { // скидку открывает тест, тренажёр её не запускает — так же, как на сайте
+  const t = ((rec && rec.events) || []).filter((e) => e.type === 'test_done' && !e.trainer).map((e) => Date.parse(e.at)).filter(Number.isFinite);
   return t.length ? Math.min(...t) + DISCOUNT_HOURS * 3600000 : 0;
 }
 function diagPrice(rec, teacher) {
@@ -345,6 +345,7 @@ const ICONS = {
 Object.assign(FILES, ICONS);
 // данные тестов: вопросы, баллы, тексты лежат в отдельных файлах, их можно править без программиста
 for (const n of ['t1', 't2', 't3', 'common', 'mock', 'topics', 'exams']) FILES['/tests/' + n + '.json'] = ['tests/' + n + '.json', 'application/json; charset=utf-8'];
+for (const n of ['basics', 'plan', 'rest', 'time', 'exam']) ICONS['/img/fears/' + n + '.jpg'] = FILES['/img/fears/' + n + '.jpg'] = ['img/fears/' + n + '.jpg', 'image/jpeg'];
 const ICON_FILES = new Set(Object.values(ICONS).map((x) => x[0]));
 const cache = {};
 function serveFile(res, name, type, head) {

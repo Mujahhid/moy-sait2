@@ -24,25 +24,25 @@ img{max-width:100%}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* Layout: лабораторная тетрадь в клетку — путь посетителя идёт сверху вниз как воронка: польза → диагностика → прогрев → продажа */
+/* Layout: тёплый фон со свечением и контуром листа — путь посетителя идёт сверху вниз как воронка: польза → диагностика → прогрев → продажа */
 :root{
-  --bg:#fbfaf7; --grid:rgba(60,45,30,.054); --surface:#ffffff; --ink:#2b2119; --muted:#6f6257;
+  --bg:#fbfaf7; --glow1:rgba(240,127,30,.13); --glow2:rgba(196,96,40,.09); --surface:#ffffff; --ink:#2b2119; --muted:#6f6257;
   --line:#e7e0d6; --orange:#f07f1e; --orange-ink:#b4560a; --orange-soft:#fde9d6;
   --leaf:#2f8a57; --leaf-soft:#dff1e6; --brown:#7a5236;
   --display:"Unbounded",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#181411; --grid:rgba(255,230,200,.0405); --surface:#221c17; --ink:#f3ebe2; --muted:#b3a597;
+  --bg:#181411; --glow1:rgba(128,62,30,.34); --glow2:rgba(104,66,36,.22); --surface:#221c17; --ink:#f3ebe2; --muted:#b3a597;
   --line:#3a3029; --orange:#ff9a3d; --orange-ink:#ffb36b; --orange-soft:#3b2716;
   --leaf:#5cc489; --leaf-soft:#1c3326; --brown:#d3a27c; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#181411; --grid:rgba(255,230,200,.0405); --surface:#221c17; --ink:#f3ebe2; --muted:#b3a597;
+  --bg:#181411; --glow1:rgba(128,62,30,.34); --glow2:rgba(104,66,36,.22); --surface:#221c17; --ink:#f3ebe2; --muted:#b3a597;
   --line:#3a3029; --orange:#ff9a3d; --orange-ink:#ffb36b; --orange-soft:#3b2716;
   --leaf:#5cc489; --leaf-soft:#1c3326; --brown:#d3a27c; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:24px 24px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+/* тёплое свечение справа вместо клетки; неподвижно, лежит под всей страницей */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 45% 60% at 100% 68%,var(--glow1),transparent 100%),radial-gradient(ellipse 62% 85% at 92% 42%,var(--glow2),transparent 100%)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -508,6 +508,7 @@ html.js .page.on{display:block}
 .logo .lt{display:grid;line-height:1.15}
 .brand-s{font:500 .68rem var(--mono);color:var(--muted);letter-spacing:.02em}
 .brand-s:empty{display:none}
+@media(max-width:430px){.nav{gap:.55rem}.nav .logo{gap:.4rem;font-size:.88rem;min-width:0}.nav .logo svg{width:32px;height:32px}.nav .brand-s{font-size:.62rem}.nav .btn{padding:.5em .8em;font-size:.82rem}.burger{flex:none}}
 .nav ul a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:6px}
 .burger{display:none;background:none;border:1.5px solid var(--line);border-radius:12px;width:42px;height:42px;font-size:1.25rem;color:var(--ink);cursor:pointer;place-items:center}
 @media (max-width:980px){
@@ -517,7 +518,13 @@ html.js .page.on{display:block}
   .nav.open ul{display:flex}
   .nav ul a{display:block;padding:.75rem 0;font-size:1.02rem}
 }
-.hero2{padding-block:3.5rem 2.5rem;display:grid;gap:1.1rem;justify-items:start}
+.herobox{position:relative;overflow:hidden;overflow:clip visible}
+.leafbg{position:absolute;z-index:-1;top:1.5rem;right:max(-70px,calc(50% - 760px));width:min(640px,62vw);height:auto;pointer-events:none;opacity:.8}
+.leafbg path{fill:none;stroke:var(--brown);stroke-linecap:round;vector-effect:non-scaling-stroke}
+.leafbg .lf{fill:color-mix(in srgb,var(--orange) 5%,transparent);stroke-width:1.2;stroke-opacity:.6}
+.leafbg .lh{stroke-width:1;stroke-opacity:.13}.leafbg .lv{stroke-width:1;stroke-opacity:.5}.leafbg .lm{stroke-width:2;stroke-opacity:.75}
+@media(max-width:760px){.leafbg{width:118vw;right:-46vw;top:5rem;opacity:.38}}
+.hero2{position:relative;padding-block:3.5rem 2.5rem;display:grid;gap:1.1rem;justify-items:start}
 .hero2 h1{font-size:clamp(2rem,5.4vw,3.4rem);font-weight:800;letter-spacing:-.01em;max-width:24ch}
 .hero2 h1 em{font-style:normal;color:var(--orange)}
 .hero2 .lead{font-size:1.1rem;color:var(--muted);max-width:44ch;margin:0}
@@ -527,7 +534,7 @@ html.js .page.on{display:block}
 .hero-link{margin:0;color:var(--muted)}
 .hero-link a{color:var(--ink);font-weight:600}
 .aud-panel{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:.8rem}
-section.alt{background:color-mix(in srgb,var(--ink) 4%,var(--bg))}
+section.alt{background:color-mix(in srgb,var(--ink) 4%,transparent)}
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
 .colh{font:700 1.15rem var(--display);margin:0 0 .8rem}
 .col-cards{display:grid;gap:1rem}
@@ -612,6 +619,21 @@ input,textarea{cursor:text}
 #pet .nom.show{animation:nom 1.1s ease-out}
 @keyframes nom{0%{opacity:0;transform:translate(-50%,6px) scale(.6)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-14px)}}
 @media (prefers-reduced-motion:reduce){#pet.walk .la,#pet.walk .lb,#pet.walk .sprite svg{animation:none}}
+
+/* ---------- «Страшно, что не получится?» ---------- */
+.fears-head{text-align:center;margin-bottom:clamp(1.75rem,4vw,3rem)}
+.fears-head h2{font-size:clamp(1.55rem,3.55vw,2.8rem);font-weight:800;letter-spacing:-.03em}
+.fears-head em{font-style:normal;color:var(--orange)}
+.fears-head p{margin-top:1rem;color:var(--muted);font-size:clamp(1rem,1.65vw,1.25rem);text-wrap:balance}
+.fears-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.fear{flex:0 0 calc((100% - 40px)/3);min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:15px 15px 22px}
+.fear-art{position:relative;overflow:hidden;border-radius:13px;background:#edc397}
+.fear-art img{display:block;width:100%;height:auto;aspect-ratio:2;mix-blend-mode:multiply;filter:sepia(.44) saturate(1.25)}
+.fear-art span{position:absolute;left:10px;bottom:10px;border-radius:30px;background:#302219;color:#ffbd79;padding:5px 11px;font:700 13px/1.35 var(--body)}
+.fear h3{margin:19px 4px 10px;font-size:clamp(1rem,1.52vw,1.125rem);line-height:1.36;letter-spacing:-.02em}
+.fear>p{margin:0 4px;color:var(--muted);font-size:15px;line-height:1.55}
+@media(max-width:980px){.fear{flex-basis:calc(50% - 10px)}}
+@media(max-width:660px){.fear{flex-basis:100%;max-width:420px}.fears-grid{gap:16px}}
 
 /* ---------- похвала, прогрев, поделиться ---------- */
 .tm-share{margin-left:auto;background:var(--orange-soft);border-color:var(--orange)}
@@ -737,16 +759,19 @@ document.documentElement.className+=' js';
 
 <!-- ============ ГЛАВНАЯ ============ -->
 <div class="page" data-page="home" id="pg-home">
+  <div class="herobox">
+  <svg class="leafbg" viewBox="0 0 680 500" aria-hidden="true" focusable="false"><path class="lf" d="M24 418C70 60 390 -30 660 40C560 400 250 540 24 418Z"/><path class="lh" d="M44 412L56 289M44 412L118 453M55 409L62 275M55 409L130 455M65 405L68 261M65 405L143 457M75 402L75 247M75 402L155 459M85 398L82 234M85 398L167 460M96 395L89 222M96 395L180 461M106 391L97 210M106 391L192 461M116 387L105 198M116 387L205 461M127 383L113 187M127 383L217 461M137 379L122 176M137 379L230 460M147 375L131 165M147 375L242 458M158 370L140 155M158 370L255 456M168 366L149 145M168 366L267 454M178 361L159 136M178 361L280 452M189 357L169 127M189 357L292 449M199 352L179 118M199 352L304 445M210 347L190 110M210 347L317 441M220 342L201 102M220 342L329 437M231 337L212 95M231 337L341 432M241 332L223 88M241 332L353 427M252 326L234 81M252 326L365 422M262 321L246 75M262 321L377 416M273 315L258 68M273 315L389 410M283 310L270 63M283 310L401 403M294 304L282 58M294 304L413 396M304 298L295 53M304 298L424 389M315 292L307 48M315 292L436 381M325 286L320 44M325 286L447 372M336 280L333 40M336 280L458 364M347 273L346 36M347 273L469 355M357 267L359 33M357 267L480 345M368 260L372 30M368 260L490 335M379 253L385 27M379 253L501 325M389 247L399 25M389 247L511 314M400 240L412 23M400 240L521 303M411 233L426 21M411 233L531 292M421 226L439 20M421 226L541 280M432 218L453 19M432 218L550 268M443 211L467 19M443 211L559 256M453 203L481 18M453 203L568 243M464 196L495 18M464 196L577 229M475 188L508 18M475 188L586 216M486 180L522 19M486 180L594 201M496 172L536 20M496 172L602 187M507 164L550 21M507 164L609 172M518 156L564 22M518 156L617 157M529 148L578 24M529 148L624 141M540 140L592 26M540 140L631 125M551 131L605 28M551 131L637 109M562 122L619 31M562 122L643 92M572 114L633 34M572 114L649 75M583 105L646 37M583 105L655 58M594 96L648 37M594 96L655 56M605 87L648 37M605 87L655 56M616 78L648 37M616 78L655 56M627 68L648 37M627 68L655 56"/><path class="lv" d="M89 397Q87 300 112 188M89 397Q166 437 216 461M154 372Q149 256 172 125M154 372Q238 418 295 448M220 342Q216 218 241 77M220 342Q310 389 372 419M286 308Q288 184 318 44M286 308Q380 349 445 374M353 269Q363 155 401 25M353 269Q447 299 513 313M420 226Q440 130 488 18M420 226Q510 239 573 236M488 179Q518 109 575 24M488 179Q569 169 623 144M556 127Q582 88 636 34M556 127Q617 107 650 72"/><path class="lm" d="M24 418Q330 330 660 40"/></svg>
   <div class="wrap hero2">
     <p class="eyebrow">Биология · ОГЭ и ЕГЭ · онлайн</p>
     <h1>Узнайте за 3 минуты, сколько баллов по биологии <em>реально набрать</em> к июню</h1>
-    <p class="lead">Бесплатный тест без регистрации. Результат сразу на сайте.</p>
+    <p class="lead">Бесплатный тест. Результат сразу на сайте.</p>
     <div class="aud" role="group" aria-label="Кто вы">
       <button class="btn orange" type="button" data-aud="parent" aria-pressed="false">Я родитель</button>
       <button class="btn dark" type="button" data-aud="student" aria-pressed="false">Я ученик</button>
     </div>
     <p class="hero-link">Уже знаете, что хотите? <a href="#courses">Смотреть курсы и стоимость →</a></p>
     <div class="aud-panel" id="aud-panel" hidden></div>
+  </div>
   </div>
 
   <section>
@@ -782,6 +807,18 @@ document.documentElement.className+=' js';
       <div data-inj="reviews"></div>
     </div>
   </section>
+  <section class="alt fears" aria-labelledby="fears-h">
+    <div class="wrap">
+      <div class="fears-head"><h2 id="fears-h">Страшно, что <em>не получится?</em></h2><p>Поможем справиться с волнением и набрать максимум баллов</p></div>
+      <div class="fears-grid">
+        <article class="fear"><div class="fear-art"><img src="/img/fears/basics.jpg" alt="" width="850" height="425" loading="lazy"><span>Я ничего не знаю</span></div><h3>Все уже что-то знают, а я начинаю с нуля</h3><p>Подберём нагрузку под твой уровень и объясним сложные темы на простых примерах. Если что-то останется непонятным, в чате можно задать преподавателю любой вопрос.</p></article>
+        <article class="fear"><div class="fear-art"><img src="/img/fears/plan.jpg" alt="" width="850" height="425" loading="lazy"><span>Опять экзамены</span></div><h3>Надоело постоянно думать об экзаменах</h3><p>Возьмём организацию подготовки на себя. На каждую неделю дадим понятный план занятий. Ты будешь точно знать, что учить и когда отдыхать, чтобы подготовка не отнимала всё свободное время.</p></article>
+        <article class="fear"><div class="fear-art"><img src="/img/fears/rest.jpg" alt="" width="850" height="425" loading="lazy"><span>Нет сил учиться</span></div><h3>Всё время откладываю учёбу и виню себя</h3><p>Когда мотивация на нуле, преподаватель поддержит и поможет вернуться к занятиям. А в тренажёрах ты заметишь, как с каждой неделей всё легче даются даже сложные задания.</p></article>
+        <article class="fear"><div class="fear-art"><img src="/img/fears/time.jpg" alt="" width="850" height="425" loading="lazy"><span>Не успею</span></div><h3>Материала так много, а времени так мало</h3><p>В программе только то, что пригодится на ОГЭ или ЕГЭ по биологии. Шаг за шагом пройдём все темы и оставим время на повторение и практику.</p></article>
+        <article class="fear"><div class="fear-art"><img src="/img/fears/exam.jpg" alt="" width="850" height="425" loading="lazy"><span>Всё забуду</span></div><h3>Боюсь растеряться и наделать ошибок</h3><p>С первых занятий будем готовиться в формате экзамена. Ты разберёшь все типы заданий и напишешь пробники на время. Преподаватель поможет понять ошибки и справиться с волнением.</p></article>
+      </div>
+    </div>
+  </section>
 
 
   <section>
@@ -801,7 +838,7 @@ document.documentElement.className+=' js';
       <div class="sec-head">
         <p class="eyebrow">Бесплатно</p>
         <h2>Тесты</h2>
-        <p class="muted">Всего 5 минут — и понятно, с чего начинать. Результат сразу на сайте, без регистрации.</p>
+        <p class="muted">Всего 5 минут — и понятно, с чего начинать. Результат сразу на сайте.</p>
       </div>
       <p class="nojs-note">На этом устройстве не запускаются скрипты страницы, поэтому тесты не откроются. Откройте сайт в браузере Safari или Chrome: нажмите «Поделиться» → «Открыть в браузере».</p>
       <div id="panel-tests"></div>
@@ -1282,7 +1319,9 @@ function getResults(){try{const v=JSON.parse(localStorage.getItem(RES_KEY)||'[]'
 function recordResult(r,full,meta){const list=getResults();list.unshift(Object.assign({at:new Date().toISOString()},r));try{localStorage.setItem(RES_KEY,JSON.stringify(list.slice(0,30)))}catch(e){}
   if(!/^Тренажёр/.test(r.test||''))startDiscount();
   // событие test_done в CRM: для разных тестов объект собран заранее, для остальных — короткий
-  track('test_done',Object.assign({test:full||{at:new Date().toISOString(),test:r.test,kind:'trainer',score:r.score,max:r.max,label:r.label||'',wrong:r.wrong||[]},role:'student'},meta||{}))}
+  track('test_done',Object.assign({test:full||{at:new Date().toISOString(),test:r.test,kind:'trainer',score:r.score,max:r.max,label:r.label||'',wrong:r.wrong||[]},role:'student'},meta||{}));
+  setRole(meta&&meta.role||'student');
+  if(!/^Тренажёр/.test(r.test||''))syncDiscount()}
 // ---------- скидка на диагностику после теста: цены и время действия меняются здесь ----------
 const DISC={hours:3,old:2500,now:2000,key:'bc_discount_until'};
 let discMem=0;
@@ -1290,6 +1329,17 @@ const money=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' ')+' ₽';
 const hoursWord=h=>h%10===1&&h%100!==11?h+' час':[2,3,4].includes(h%10)&&![12,13,14].includes(h%100)?h+' часа':h+' часов';
 function discUntil(){let v=0;try{v=Number(localStorage.getItem(DISC.key))||0}catch(e){}return Math.max(v,discMem)}
 // таймер стартует один раз — после первого пройденного теста; повторное прохождение его не продлевает
+// кто прошёл последний тест: родителю не предлагаем пересылать ссылку самому себе
+const ROLE_KEY='bc_role';
+const setRole=r=>{try{localStorage.setItem(ROLE_KEY,r)}catch(e){}};
+const getRole=()=>{try{return localStorage.getItem(ROLE_KEY)||''}catch(e){return ''}};
+// срок скидки считает сервер (он же считает цену в оплате): берём его, чтобы после теста и в оплате была одна цена
+function applyDiscount(q){const u=q&&q.discount_until?Date.parse(q.discount_until):0;if(!(u>Date.now())||Math.abs(u-discUntil())<2000)return;
+  discMem=u;try{localStorage.setItem(DISC.key,String(u))}catch(e){}
+  renderPrice();refreshOffers()}
+const refreshOffers=()=>document.querySelectorAll('.offer').forEach(e=>{e.outerHTML=offerHTML(e.dataset.lb)});
+async function syncDiscount(){for(const ms of [300,1200,3000]){await new Promise(r=>setTimeout(r,ms));
+  try{const r=await fetch('/api/pay/quote?r='+encodeURIComponent(CUR_RID),{cache:'no-store'});if(r.ok){const q=await r.json();if(q.discount_until){applyDiscount(q);return}}}catch(e){}}}
 function startDiscount(){if(!discUntil()){discMem=Date.now()+DISC.hours*3600000;try{localStorage.setItem(DISC.key,String(discMem))}catch(e){}}renderPrice()}
 function discState(){const u=discUntil();return !u?'none':u>Date.now()?'on':'off'}
 const fmtLeft=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,'0')).join(':')};
@@ -1304,7 +1354,7 @@ function offerHTML(lb){const a=lb?` data-lb="${lb.replace(/"/g,'&quot;')}"`:'';
   return `<div class="offer off"${a}><p class="tm">${discState()==='off'?'Скидка за тест закончилась. ':''}Диагностика — ${money(DISC.old)}.</p><a class="btn orange" href="#book">${lb||'Записаться на диагностику'}</a></div>`}
 setInterval(()=>{const left=discUntil()-Date.now(),t=fmtLeft(left);
   document.querySelectorAll('[data-cd]').forEach(e=>{e.textContent=t});
-  if(discUntil()&&left<=0&&!tickDone){tickDone=true;renderPrice();document.querySelectorAll('.offer').forEach(e=>{e.outerHTML=offerHTML(e.dataset.lb)})}
+  if(discUntil()&&left<=0&&!tickDone){tickDone=true;renderPrice();refreshOffers()}
   if(left>0)tickDone=false},1000);
 let tickDone=false;
 renderPrice();
@@ -1603,6 +1653,8 @@ async function openPay(){
   track('clicked_signup');
   const B=openModal('Оплата диагностики','Закрыть ✕');B.innerHTML='<p class="muted">Загружаем…</p>';
   let q=null;try{const r=await fetch('/api/pay/quote?r='+encodeURIComponent(CUR_RID),{cache:'no-store'});if(r.ok)q=await r.json()}catch(e){}
+  applyDiscount(q);
+  const forStudent=getRole()==='student'; // ссылку для родителя видит только ученик
   const on=discState()==='on',regular=(q&&q.regular)||{'Ислам':2500},prices=(q&&q.prices)||{'Ислам':on?2000:2500};
   const ready=!!(q&&q.ready);
   const link=location.origin+'/r/'+CUR_RID;
@@ -1618,8 +1670,8 @@ async function openPay(){
     <label class="agree"><input type="checkbox" id="pf-agree"><span>Согласен(на) на обработку персональных данных</span></label>
     <details class="muted fine"><summary>Политика обработки персональных данных</summary>${policyHTML()}</details>
     <p class="form-err" id="pf-err" hidden></p>
-    <div class="row"><button class="btn orange" type="submit"${ready?'':' disabled'}>Перейти к оплате <span data-amt></span></button><button class="btn ghost" type="button" id="cplink">Скопировать ссылку для родителя</button></div>
-    <p class="muted fine">${ready?'Оплата картой или через СБП на защищённой странице ЮKassa. После оплаты в ближайшее время свяжемся с вами для выбора даты занятия.':'Оплата скоро появится здесь. Попробуйте чуть позже.'} Оплатить может родитель — отправьте ему эту страницу.</p></form>`;
+    <div class="row"><button class="btn orange" type="submit"${ready?'':' disabled'}>Перейти к оплате <span data-amt></span></button>${forStudent?'<button class="btn ghost" type="button" id="cplink">Скопировать ссылку для родителя</button>':''}</div>
+    <p class="muted fine">${ready?'Оплата картой или через СБП на защищённой странице ЮKassa. После оплаты в ближайшее время свяжемся с вами для выбора даты занятия.':'Оплата скоро появится здесь. Попробуйте чуть позже.'}${forStudent?' Оплатить может родитель — отправьте ему эту страницу.':''}</p></form>`;
   const f=B.querySelector('form'),ph=B.querySelector('#pf-phone'),err=B.querySelector('#pf-err');
   const teacher=()=>B.querySelector('input[name=pt]:checked').value;
   const upd=()=>{B.querySelector('[data-amt]').textContent=money(prices[teacher()])};
@@ -1627,7 +1679,7 @@ async function openPay(){
   const ap=()=>{ph.value=phFmt(phDigits(ph.value))};
   ph.addEventListener('keydown',e=>{const k=e.key;if(typeof k!=='string'||k.length!==1||e.ctrlKey||e.metaKey||e.altKey)return;if(!/\d/.test(k))e.preventDefault()});
   ph.addEventListener('input',ap);ph.addEventListener('focus',()=>{if(!ph.value)ph.value='+7 '});
-  B.querySelector('#cplink').onclick=async e=>{try{await navigator.clipboard.writeText(link);e.target.textContent='Ссылка скопирована'}catch(x){e.target.textContent=link}};
+  if(forStudent)B.querySelector('#cplink').onclick=async e=>{try{await navigator.clipboard.writeText(link);e.target.textContent='Ссылка скопирована'}catch(x){e.target.textContent=link}};
   const show=t=>{err.textContent=t;err.hidden=false};
   const ERR={consent_required:'Нужно согласие на обработку персональных данных.',invalid_phone:'Введите номер полностью: +7 и ещё 10 цифр.',invalid_name:'Заполните имя родителя и имя ребёнка.',too_many:'Слишком много попыток подряд. Попробуйте через несколько минут.',pay_not_configured:'Оплата ещё не подключена. Попробуйте чуть позже.'};
   f.onsubmit=async e=>{e.preventDefault();err.hidden=true;
@@ -1724,7 +1776,7 @@ async function runDoc(id){
       steps.forEach((s,k)=>{const o=optAt(k);Object.entries(o.s||{}).forEach(([c,v])=>{cnt[c]+=v});if(o.flag)flags[o.flag]=true});
       const hit=r=>!r.any||Object.entries(r.any).some(([c,v])=>cnt[c]>=v);
       const R=T.rules.find(r=>hit(r)&&(!r.flag||flags[r.flag]))||T.rules[T.rules.length-1],tf=T.tariffs[R.tariff];
-      html=`<p class="eyebrow">Результат · Подбор формата</p><p class="muted" style="margin:0">${T.resultLabel}</p><h3 class="tariff">${tf.name}</h3><p>${tf.text}</p><p class="strap">${T.strap}</p><div class="row"><a class="btn orange" href="#book" data-cta>${T.primary}</a><a class="btn ghost" href="#courses" data-plan="${tf.card||R.tariff}">${T.secondary}</a>${friendBtn.replace('результатом','тестом')}</div>`;
+      html=`<p class="eyebrow">Результат · Подбор формата</p><p class="muted" style="margin:0">${T.resultLabel}</p><h3 class="tariff">${tf.name}</h3><p>${tf.text}</p><p class="strap">${T.strap}</p>${offerHTML(T.primary)}<div class="row"><a class="btn ghost" href="#courses" data-plan="${tf.card||R.tariff}">${T.secondary}</a>${friendBtn.replace('результатом','тестом')}</div>`;
       crm={at:new Date().toISOString(),test:'Подбор формата',kind:'format',score:null,max:null,zone:null,label:tf.name,answers:answers(),extra:'Рекомендован тариф: '+tf.name};
       meta={role:'parent'};
       local={test:'Подбор формата',score:null,max:null,label:tf.name};
@@ -1764,7 +1816,7 @@ async function runDoc(id){
   const B=openModal('Результат вашего ребёнка','На сайт ✕');
   if(!C||!rec){B.innerHTML=`<div class="result"><p>${C?C.parent.gone:'Не удалось загрузить страницу. Откройте главную страницу сайта.'}</p></div>`;return}
   setRid(id);
-  startDiscount();
+  setRole('parent');startDiscount();syncDiscount();
   track('parent_opened');
   const kind=rec.kind==='specialty'?'t3':'mock',N=weeksLeft(0),P=C.parent;
   let MK=null;if(kind==='mock')try{MK=await loadDoc('mock')}catch(e){}
